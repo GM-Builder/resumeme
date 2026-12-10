@@ -603,8 +603,9 @@ const Home: React.FC = () => {
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
                   title="GannetX (MultiChainGM)"
-                  status="Archived"
-                  description="A multi-chain Web3 utility product iterated for a year: 18-chain GM tracking, token factory UI, and an AI contract builder. Frontend and integration work; the public site has been retired."
+                  status="Live Demo"
+                  description="A multi-chain Web3 utility product iterated for a year: 18-chain GM tracking, token factory UI, and an AI contract builder. Frontend and integration work; the original domain has expired, and the Vercel deployment remains live."
+                  demoLink="https://multichain-gm.vercel.app/"
                   repoLink="https://github.com/faisalfarizi22/MultiChainGM"
                   tags={['Web3', 'Frontend', 'Integration']}
                 />
@@ -632,7 +633,7 @@ const Home: React.FC = () => {
                 <ProjectCard
                   title="BinaHub Website (buhanib)"
                   status="Staging"
-                  description="The bilingual staging website for BinaHub: program catalog and recommendation funnel in Indonesian and English, released with CI quality gates and semantic-versioned changelogs."
+                  description="Process evidence from BinaHub: the bilingual staging website where releases are prepared and verified — program catalog and recommendation funnel in Indonesian and English, with CI quality gates and semantic-versioned changelogs — before promotion to the production site."
                   repoLink="https://github.com/faisalfarizi22/buhanib"
                   tags={['Next.js', 'Bilingual', 'CI']}
                 />
@@ -643,6 +644,7 @@ const Home: React.FC = () => {
                   status="Live"
                   description="A business-diagnosis and development platform built from zero and operated today: 186-route API, 107 migrations, consultant portal, and a 90-day growth program with AI-assisted assessment."
                   demoLink="https://binahub.id"
+                  repoLink="https://github.com/binahubid"
                   tags={['AI Product', 'Full-Stack', 'Live Product']}
                 />
               </motion.div>
