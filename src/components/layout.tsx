@@ -11,8 +11,8 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ 
   children, 
-  title = 'Faisal Alfarizi | Blockchain & Web3 Engineer', 
-  description = 'Blockchain & Web3 Engineer Portfolio' 
+  title = 'Faisal Alfarizi | AI-Native Product Builder', 
+  description = 'AI-Native Product Builder — Web & AI Products, End to End. Builder of BinaHub, WUUS, and MultiChainGM.' 
 }) => {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [currentLanguage, setCurrentLanguage] = useState('en');
