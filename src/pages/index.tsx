@@ -189,7 +189,7 @@ const Home: React.FC = () => {
                   Faisal Alfarizi
                 </h1>
                 <h2 className="text-xl md:text-2xl mt-3 text-neutral-200 font-light">
-                  Full-Stack Web3 Specialist | AI Engineer & Automation Architect
+                  AI-Native Product Builder — Web & AI Products, End to End
                 </h2>
                 <div className="flex items-center gap-3 mt-3 text-neutral-400">
                   <span className="flex items-center gap-1">
@@ -234,7 +234,7 @@ const Home: React.FC = () => {
                     <div className="section-icon rotate-on-hover">
                       <FaRobot />
                     </div>
-                    <span>Building the Bridge Between Web3 and Agentic AI</span>
+                    <span>Building Working Web & AI Products, End to End</span>
                   </h3>
                   <motion.p 
                     className="text-neutral-300 leading-relaxed mb-4"
@@ -242,7 +242,7 @@ const Home: React.FC = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5, duration: 0.8 }}
                   >
-                    I am a <span className="text-highlight font-medium">Full-Stack Web3 Specialist and AI Agent Architect</span> focused on deploying robust blockchain infrastructure and building <span className="text-highlight font-medium">autonomous AI agents for business automation</span>. My work bridges decentralized protocols with intelligent, agentic systems that can assess leads, generate reports, and support real business workflows.
+                    I am an <span className="text-highlight font-medium">AI-native product builder</span> who ships complete web and AI products end to end: product design, full-stack development, AI features, deployment, and iteration. My path is honest and self-taught — a one-month full-stack bootcamp in 2021, then HTML and Next.js from YouTube, then AI-assisted development, and today a full AI-directed workflow where I design, direct, review, and verify everything that ships.
                   </motion.p>
                   <motion.p 
                     className="text-neutral-300 leading-relaxed mb-6"
@@ -250,7 +250,7 @@ const Home: React.FC = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7, duration: 0.8 }}
                   >
-                    My current focus combines production Web3 applications with LLM-powered automation: from GannetX and Veloprome to BinaHub's AI assistant and assessment workflows, plus NGN, an MVP news portal designed for automated AI-assisted publishing.
+                    My strongest proof is BinaHub, a business-diagnosis and development platform I built from zero and operate today — a 186-route API, consultant portal, and 90-day growth program — alongside WUUS, a full-stack studio platform for small businesses, and earlier Web3 products such as GannetX.
                   </motion.p>
 
                   <motion.div 
@@ -556,13 +556,13 @@ const Home: React.FC = () => {
             <motion.div className="space-y-8" variants={container}>
               <motion.div variants={item}>
                 <ExperienceCard
-                  title="Independent Web3 Developer & Project Lead"
+                  title="AI-Native Product Builder & Project Lead"
                   period="2024 - Present"
-                  description="Focused on building production Web3 applications and AI-powered automation systems through live products, client-facing tools, and rapid product experiments."
+                  description="Building and operating production web and AI products with an AI-directed workflow: I own product decisions, architecture, review, and release quality end to end."
                   achievements={[
-                    "Successfully designed, developed, and deployed multiple smart contracts on EVM-compatible.",
-                    "Engineered and integrated responsive frontend interfaces for dApps using Next.js, Ethers.js, and TypeScript, ensuring seamless user interaction with smart contracts.",
-                    "Pioneered the development of autonomous AI agents for business automation, integrating LLMs via OpenRouter and orchestrating workflow triggers for real-time business reporting.",
+                    "Built BinaHub from zero into an operating platform: 186 API routes, 107 database migrations, consultant portal, and automated assessment workflows.",
+                    "Shipped full-stack products with Next.js, TypeScript, and Supabase, including WUUS, a small-business studio platform with inquiry pipelines, sales chat, and automated follow-ups.",
+                    "Integrated LLM-powered automation into real business workflows: lead assessment, report generation, and proposal drafting.",
                     "Developed AI-driven assessment systems that automate lead analysis, report delivery via email, and business proposal generation for active product development."
                   ]}
                 />
@@ -602,11 +602,11 @@ const Home: React.FC = () => {
             <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" variants={container}>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
-                  title="GannetX"
-                  status="Live"
-                  description="The Multi-Chain Utility Portal. Track GMs, chat on-chain, and deploy smart contracts with zero code."
-                  demoLink="https://gannetx.space"
-                  tags={['Live Product', 'Web3', 'Full-Stack']}
+                  title="GannetX (MultiChainGM)"
+                  status="Archived"
+                  description="A multi-chain Web3 utility product iterated for a year: 18-chain GM tracking, token factory UI, and an AI contract builder. Frontend and integration work; the public site has been retired."
+                  repoLink="https://github.com/faisalfarizi22/MultiChainGM"
+                  tags={['Web3', 'Frontend', 'Integration']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
@@ -622,26 +622,28 @@ const Home: React.FC = () => {
                 <ProjectCard
                   title="WUUS"
                   status="Live"
-                  description="A business-facing web platform built to help companies establish stronger digital presence, with a roadmap toward AI-enabled sales and automation workflows."
+                  description="A full-stack studio platform for small businesses: inquiry pipeline into Supabase with email and cron follow-ups, sales chat with admin, and a secured publishing flow, covered by around 60 automated tests."
                   demoLink="https://webuntukusaha.com"
+                  repoLink="https://github.com/faisalfarizi22/wuus"
                   tags={['Business Platform', 'Full-Stack', 'Automation']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
-                  title="AI Website Builder (Beta)"
-                  status="Beta"
-                  description="A builder platform for WebUntukUsaha that is planned to connect with Veloprome, enabling a more integrated product flow for business creation and automation."
-                  demoLink="https://build.webuntukusaha.com"
-                  tags={['Beta', 'AI Builder', 'Integration']}
+                  title="BinaHub Website (buhanib)"
+                  status="Staging"
+                  description="The bilingual staging website for BinaHub: program catalog and recommendation funnel in Indonesian and English, released with CI quality gates and semantic-versioned changelogs."
+                  repoLink="https://github.com/faisalfarizi22/buhanib"
+                  tags={['Next.js', 'Bilingual', 'CI']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
                   title="BinaHub"
-                  status="In Progress"
-                  description="An AI-driven platform for business automation featuring autonomous agents for assessment, report generation, and automated proposal creation."
-                  tags={['AI Agent', 'Assessment', 'Automation']}
+                  status="Live"
+                  description="A business-diagnosis and development platform built from zero and operated today: 186-route API, 107 migrations, consultant portal, and a 90-day growth program with AI-assisted assessment."
+                  demoLink="https://binahub.id"
+                  tags={['AI Product', 'Full-Stack', 'Live Product']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
@@ -679,7 +681,7 @@ const Home: React.FC = () => {
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.8 }}
             >
-              I am a <span className="text-highlight font-medium">proactive and self-motivated builder</span> with a strong focus on the intersection of <span className="text-highlight font-medium">Web3, full-stack product development, and AI automation</span>. My learning process is driven by shipping real products, hardcoding custom agent logic, and turning new technical concepts into useful business workflows. I thrive on building systems that connect decentralized infrastructure with intelligent agents capable of assessment, reporting, lead generation, and automated proposal creation.
+              I am a <span className="text-highlight font-medium">proactive and self-motivated builder</span> with a strong focus on <span className="text-highlight font-medium">full-stack product development and AI automation</span>. My learning process is driven by shipping real products: from a 2021 bootcamp and self-taught HTML and Next.js, through a year of Web3 products, to today's AI-directed workflow — designing, directing, and verifying everything that ships.
             </motion.div>
           </div>
         </motion.section>
@@ -707,8 +709,8 @@ const Home: React.FC = () => {
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                   <WhyMeCard
                     emoji="🔥"
-                    title="Passionate & Driven Web3 Developer"
-                    description=" Deeply enthusiastic about blockchain technology, I am constantly exploring new advancements and applying them to build innovative Web3 projects with a proactive, self-starter mindset."
+                    title="Product-Focused Builder"
+                    description="I care about working products over demos: clear scope, honest status, and software that real users can rely on every day."
                   />
                 </motion.div>
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
@@ -721,8 +723,8 @@ const Home: React.FC = () => {
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                   <WhyMeCard
                     emoji="🔗"
-                    title="Versatile Full-Stack & Blockchain Expertise"
-                    description="portfolio showcases diverse Web3 projects, from DEXs to NFT platforms, reflecting my capability to handle both smart contract development and full-stack dApp creation with creativity and dedication."
+                    title="End-to-End Delivery"
+                    description="From product design and APIs to AI features, deployment, and maintenance, I take products from idea to operating software — BinaHub and WUUS are the proof."
                   />
                 </motion.div>
               </motion.div>
