@@ -302,7 +302,7 @@ export default function TeardownScene() {
         g.position.y = baseY[i] + spread[i] * explode * 0.85 + breathe;
       });
       if (points && !reduced) points.rotation.y = t * 0.7;
-      glow.intensity = 10 + (reduced ? 0 : Math.sin(t * 2.2) * 2.5);
+      glow.intensity = 10;
       renderer.render(scene, camera);
     }
     raf = requestAnimationFrame(tick);
