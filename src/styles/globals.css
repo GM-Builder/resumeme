@@ -1020,6 +1020,15 @@ p {
     padding-top: 48px;
   }
 
+  .hero-kicker {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .hero-kicker .rule-grow {
+    display: none;
+  }
+
   .section {
     padding-top: 72px;
   }
