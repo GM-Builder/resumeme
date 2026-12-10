@@ -283,6 +283,22 @@ const PROJECTS: Array<{
     record: true,
   },
   {
+    title: 'BinaHub AMS',
+    status: 'Live',
+    description:
+      'Associate Management System for the BinaHub consultant network: professional profiles, capability scoring, assignment tracking, and self-evaluation — from registration to assignment in one platform.',
+    demoLink: 'https://ams.binahub.id',
+    tags: ['Live product', 'Platform', 'Full-stack'],
+  },
+  {
+    title: 'Spiritual Leadership Journey (SLJ)',
+    status: 'Live',
+    description:
+      'A 90-day guided transformation program platform (30/60/90-day stages) with trial onboarding and discovery-session booking — the digital home of the SLJ program.',
+    demoLink: 'https://journey.binahub.id',
+    tags: ['Live product', 'Program platform', 'Full-stack'],
+  },
+  {
     title: 'WUUS',
     status: 'Live',
     description:
@@ -334,14 +350,6 @@ const PROJECTS: Array<{
     demoLink: 'https://build.webuntukusaha.com',
     tags: ['Beta', 'AI builder', 'Integration'],
   },
-  {
-    title: 'buhanib — BinaHub Staging',
-    status: 'Staging',
-    description:
-      'Staging environment for the BinaHub public website: bilingual Next.js site with program catalog and recommendation funnel, CI quality gates, and semver releases (v0.2.47).',
-    repoLink: 'https://github.com/faisalfarizi22/buhanib',
-    tags: ['Staging', 'CI/CD', 'Next.js'],
-  },
 ];
 
 /* Real screenshots of the live products (desktop viewport, captured
@@ -349,13 +357,14 @@ const PROJECTS: Array<{
    page is a "being prepared" notice, not the product itself. */
 const EXHIBIT_VISUALS = [
   { src: '/art/shots/binahub.webp', pos: 'center top' },
+  { src: '/art/shots/ams.webp', pos: 'center top' },
+  { src: '/art/shots/slj.webp', pos: 'center top' },
   { src: '/art/shots/wuus.webp', pos: 'center top' },
   { src: '/art/shots/multichain.webp', pos: 'center top' },
   { src: '/art/shots/tiny-chess.webp', pos: 'center top' },
   { src: '/art/shots/makefun.webp', pos: 'center top' },
   { src: '/art/shots/veloprome.webp', pos: 'center top' },
   { src: '/art/flagship-hero.webp', pos: 'center 8%' },
-  { src: '/art/shots/buhanib.webp', pos: 'center top' },
 ] as const;
 
 /* Trajectory as a slope chart. Y is a schematic "scope of shipped work" —
@@ -828,32 +837,37 @@ const Home: React.FC = () => {
               <Reveal>
                 <p className="hero-kicker">
                   <span className="sq" aria-hidden="true" />
-                  AI-Native Product Builder, Tasikmalaya, Indonesia
+                  AI-Native Product Builder, Jakarta, Indonesia
                 </p>
               </Reveal>
               <Reveal delay={0.08}>
                 <h1 className="hero-title">
-                  I built{' '}
-                  <span className="hero-underline">
-                    BinaHub
-                    <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
-                      <motion.path
-                        d="M4 9 C 90 3, 210 4, 316 7"
-                        fill="none"
-                        initial={reduce ? false : { pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
-                      />
-                    </svg>
-                  </span>{' '}
-                  end to end. Solo. <span className="accent-phrase">AI-directed.</span>
+                  <span className="hero-line">I build working</span>
+                  <span className="hero-line">
+                    <span className="hero-underline">
+                      AI products
+                      <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
+                        <motion.path
+                          d="M4 9 C 90 3, 210 4, 316 7"
+                          fill="none"
+                          initial={reduce ? false : { pathLength: 0 }}
+                          whileInView={{ pathLength: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
+                        />
+                      </svg>
+                    </span>
+                    .
+                  </span>
+                  <span className="hero-line">
+                    Solo. <span className="accent-phrase">AI-directed.</span>
+                  </span>
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="hero-sub">
-                  BinaHub runs in production — a 186-route API, 107 migrations, and a 90-day
-                  client program, built by directing AI agents and verifying every release.
+                  A full business platform in production — a 186-route API, 107 migrations, and a
+                  90-day client program, built by directing AI agents and verifying every release.
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
@@ -1090,7 +1104,7 @@ const Home: React.FC = () => {
             <SectionHead
               no="05"
               label="Projects"
-              title="Eight shipped products"
+              title="Nine shipped products"
               caption="BinaHub leads as the flagship. Every card shows the live product itself and links to its demo or code, so each claim on this page can be checked."
             />
             <Reveal>
@@ -1243,7 +1257,7 @@ const Home: React.FC = () => {
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>Faisal Alfarizi, AI-Native Product Builder</span>
-          <span className="colophon">Tasikmalaya, Indonesia. Shipping since 2021.</span>
+          <span className="colophon">Jakarta, Indonesia. Shipping since 2021.</span>
         </div>
         <Parallax speed={0.45}>
         <div className="footer-wordmark" aria-hidden="true">
