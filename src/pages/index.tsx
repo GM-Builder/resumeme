@@ -105,6 +105,7 @@ function FigHead({
     <div className={`fig-head ${split ? 'fig-head-split' : ''}`}>
       <Reveal>
         <div className="fig-kicker">
+          <span className="sq" aria-hidden="true" />
           <span className="fig-no">{fig}</span>
           <span className="fig-rule" aria-hidden="true" />
         </div>
@@ -262,18 +263,18 @@ const PROJECTS: Array<{
   },
 ];
 
-/* One deliberate background crop per exhibit, matched to the product:
-   flagship stack for BinaHub, studio for the studio product, night streaks
-   for the multi-chain product, the chip layer for the chess engine. */
+/* Real screenshots of the live products (desktop viewport, captured
+   2026-12-10). AI Website Builder keeps a flagship crop for now: its live
+   page is a "being prepared" notice, not the product itself. */
 const EXHIBIT_VISUALS = [
-  { src: '/art/flagship-hero.webp', pos: 'center 38%' },
-  { src: '/art/flagship-studio.webp', pos: 'center 42%' },
-  { src: '/art/flagship-dark.webp', pos: 'center 62%' },
-  { src: '/art/flagship-hero.webp', pos: 'center 88%' },
-  { src: '/art/flagship-texture.webp', pos: 'center 30%' },
+  { src: '/art/shots/binahub.webp', pos: 'center top' },
+  { src: '/art/shots/wuus.webp', pos: 'center top' },
+  { src: '/art/shots/multichain.webp', pos: 'center top' },
+  { src: '/art/shots/tiny-chess.webp', pos: 'center top' },
+  { src: '/art/shots/makefun.webp', pos: 'center top' },
+  { src: '/art/shots/veloprome.webp', pos: 'center top' },
   { src: '/art/flagship-hero.webp', pos: 'center 8%' },
-  { src: '/art/flagship-studio.webp', pos: 'center 78%' },
-  { src: '/art/flagship-texture.webp', pos: 'center 72%' },
+  { src: '/art/shots/buhanib.webp', pos: 'center top' },
 ] as const;
 
 /* Trajectory as a slope chart. Y is a schematic "scope of shipped work" —
@@ -517,6 +518,169 @@ function StackTeardown() {
   );
 }
 
+/* Exhibits as a stacked 3D carousel on a dark block: the active card sits
+   flat in front, its neighbours tilt away. Auto-rotates gently, pauses on
+   hover or focus, and stays still under reduced motion. */
+function ExhibitCarousel() {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = PROJECTS.length;
+
+  const goTo = (i: number) => setIndex(((i % n) + n) % n);
+
+  useEffect(() => {
+    if (reduce || paused) return;
+    const t = setInterval(() => setIndex((v) => (v + 1) % n), 5600);
+    return () => clearInterval(t);
+  }, [reduce, paused, n]);
+
+  const offset = (i: number) => {
+    let d = i - index;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
+  };
+
+  return (
+    <div
+      className="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="carousel-stage">
+        {PROJECTS.map((p, i) => {
+          const d = offset(i);
+          const ad = Math.abs(d);
+          return (
+            <motion.article
+              key={p.title}
+              className={`exhibit exhibit-card ${d === 0 ? 'is-front' : ''}`}
+              aria-hidden={d !== 0}
+              animate={{
+                x: `${d * 54}%`,
+                scale: 1 - ad * 0.13,
+                rotateY: d * -17,
+                opacity: ad > 2 ? 0 : 1 - ad * 0.34,
+                zIndex: 10 - ad,
+              }}
+              transition={reduce ? { duration: 0 } : { duration: 0.65, ease: EASE }}
+              style={{ pointerEvents: d === 0 ? 'auto' : 'none', visibility: ad > 2 ? 'hidden' : 'visible' }}
+            >
+              <div className="exhibit-visual" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={EXHIBIT_VISUALS[i].src} alt="" loading="lazy" style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
+              </div>
+              <div className="exhibit-strip">
+                <span className="exhibit-no">Exhibit {String(i + 1).padStart(2, '0')}</span>
+                <span className={`exhibit-stamp ${p.record ? 'record' : ''}`}>{p.status}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              <div className="exhibit-links">
+                {p.demoLink && (
+                  <a href={p.demoLink} target="_blank" rel="noopener noreferrer" tabIndex={d === 0 ? 0 : -1}>
+                    Live demo
+                  </a>
+                )}
+                {p.repoLink && (
+                  <a href={p.repoLink} target="_blank" rel="noopener noreferrer" tabIndex={d === 0 ? 0 : -1}>
+                    <FaGithub /> Code
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+      <p className="carousel-live" aria-live="polite">
+        Exhibit {String(index + 1).padStart(2, '0')} of {String(n).padStart(2, '0')}: {PROJECTS[index].title}
+      </p>
+      <div className="carousel-controls">
+        <button type="button" className="carousel-arrow" aria-label="Previous exhibit" onClick={() => goTo(index - 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" strokeWidth="1.8" /></svg>
+        </button>
+        <div className="carousel-dots">
+          {PROJECTS.map((p, i) => (
+            <button
+              key={p.title}
+              type="button"
+              className={`carousel-dot ${i === index ? 'active' : ''}`}
+              aria-label={`Show exhibit ${i + 1}: ${p.title}`}
+              aria-current={i === index}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+        <button type="button" className="carousel-arrow" aria-label="Next exhibit" onClick={() => goTo(index + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" strokeWidth="1.8" /></svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- process: how I work ---------- */
+
+const PROCESS: Array<{ title: string; line: string; icon: React.ReactNode }> = [
+  {
+    title: 'Scope from the outcome',
+    line: 'Diagnosis before code: the business result is defined first, then the smallest system that delivers it.',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" strokeWidth="1.4" />
+        <circle cx="12" cy="12" r="4.5" fill="none" strokeWidth="1.4" />
+        <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Direct the agents',
+    line: 'I own the architecture and direct AI coding agents through implementation, product by product.',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19 C 5 12, 12 12, 12 6" fill="none" strokeWidth="1.4" />
+        <path d="M8.5 6.5 L12 3.5 L15.5 6.5" fill="none" strokeWidth="1.4" />
+        <circle cx="5" cy="19" r="1.6" fill="none" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Verify before it ships',
+    line: 'Tests, CI gates, and security checks decide what reaches users — nothing ships on the agent’s word alone.',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5 L19 6 V11 C19 16, 15.8 19, 12 20.5 C8.2 19, 5 16, 5 11 V6 Z" fill="none" strokeWidth="1.4" />
+        <path d="M8.8 12 L11.2 14.4 L15.4 9.6" fill="none" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Deploy and operate',
+    line: 'Migrations, releases, and production care — the system keeps running after launch day.',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4.5" y="4.5" width="15" height="6" rx="1.5" fill="none" strokeWidth="1.4" />
+        <rect x="4.5" y="13.5" width="15" height="6" rx="1.5" fill="none" strokeWidth="1.4" />
+        <circle cx="8" cy="7.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="8" cy="16.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Iterate from real use',
+    line: 'Feedback from production becomes the next scoped milestone, with honest timelines.',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.5 12 A7.5 7.5 0 1 1 17 6.2" fill="none" strokeWidth="1.4" />
+        <path d="M17.2 2.8 L17.1 6.4 L13.6 6.2" fill="none" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+];
+
 /* ---------- page ---------- */
 
 const Home: React.FC = () => {
@@ -552,6 +716,7 @@ const Home: React.FC = () => {
             <a href="#skills" onClick={(e) => { e.preventDefault(); go('skills'); }}>Instruments</a>
             <a href="#experience" onClick={(e) => { e.preventDefault(); go('experience'); }}>Experience</a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); go('projects'); }}>Exhibits</a>
+            <a href="#process" onClick={(e) => { e.preventDefault(); go('process'); }}>Process</a>
             <button type="button" className="btn btn-ink btn-small" onClick={() => go('contact')}>
               Get in touch
             </button>
@@ -577,13 +742,16 @@ const Home: React.FC = () => {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <Reveal>
-                <p className="hero-kicker">AI-Native Product Builder, Tasikmalaya, Indonesia</p>
+                <p className="hero-kicker">
+                  <span className="sq" aria-hidden="true" />
+                  AI-Native Product Builder, Tasikmalaya, Indonesia
+                </p>
               </Reveal>
               <Reveal delay={0.08}>
                 <h1 className="hero-title">
-                  I build working{' '}
+                  I built{' '}
                   <span className="hero-underline">
-                    AI products
+                    BinaHub
                     <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
                       <motion.path
                         d="M4 9 C 90 3, 210 4, 316 7"
@@ -594,16 +762,16 @@ const Home: React.FC = () => {
                         transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
                       />
                     </svg>
-                  </span>
-                  . End to end.
+                  </span>{' '}
+                  end to end. Solo. <span className="accent-phrase">AI-directed.</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="hero-sub">
-                  I direct AI coding agents to ship complete web and AI products, and I verify
-                  everything before it reaches users. The proof is <strong>BinaHub</strong>: a
-                  business platform I built solo from zero, now running in production with a
-                  186-route API and 107 database migrations.
+                  BinaHub is a business diagnosis platform running in production: a 186-route
+                  API, 107 database migrations, a consultant portal, and a 90-day client
+                  program. I direct AI coding agents to build, and I verify everything before
+                  it reaches users.
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
@@ -849,44 +1017,42 @@ const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* ---------- exhibits ---------- */}
-        <section className="section" id="projects">
+        {/* ---------- exhibits: dark block, stacked carousel ---------- */}
+        <section className="section section-dark section-exhibits" id="projects">
           <div className="wrap">
             <FigHead
               fig="Fig. 05"
               title="Exhibits 01–08: eight shipped products"
-              caption="Exhibit 01 is the flagship. Each exhibit links to its live demo or code, so every claim on this page can be checked."
+              caption="Exhibit 01 is the flagship. Every card shows the live product itself and links to its demo or code, so each claim on this page can be checked."
             />
-            <div className="project-grid">
-              {PROJECTS.map((p, i) => (
-                <Reveal key={p.title} delay={(i % 2) * 0.06} className={i === 0 ? 'exhibit-lead-wrap' : undefined}>
-                  <article className={`exhibit ${i === 0 ? 'exhibit-lead' : ''}`}>
-                    <div className="exhibit-visual" aria-hidden="true">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={EXHIBIT_VISUALS[i].src} alt="" loading="lazy" style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
+            <Reveal>
+              <ExhibitCarousel />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- process: how I work ---------- */}
+        <section className="section" id="process">
+          <div className="wrap">
+            <FigHead
+              fig="Fig. 05b"
+              title="How I work"
+              caption="The same five steps behind BinaHub, WUUS, and every exhibit above."
+            />
+            <ol className="process-list">
+              {PROCESS.map((step, i) => (
+                <Reveal key={step.title} delay={i * 0.05}>
+                  <li className="process-row">
+                    <span className="process-no">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="process-icon">{step.icon}</span>
+                    <div className="process-main">
+                      <h3>{step.title}</h3>
+                      <p>{step.line}</p>
                     </div>
-                    <div className="exhibit-strip">
-                      <span className="exhibit-no">Exhibit {String(i + 1).padStart(2, '0')}</span>
-                      <span className={`exhibit-stamp ${p.record ? 'record' : ''}`}>{p.status}</span>
-                    </div>
-                    <h3>{p.title}</h3>
-                    <p>{p.description}</p>
-                    <div className="exhibit-links">
-                      {p.demoLink && (
-                        <a href={p.demoLink} target="_blank" rel="noopener noreferrer">
-                          Live demo
-                        </a>
-                      )}
-                      {p.repoLink && (
-                        <a href={p.repoLink} target="_blank" rel="noopener noreferrer">
-                          <FaGithub /> Code
-                        </a>
-                      )}
-                    </div>
-                  </article>
+                  </li>
                 </Reveal>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -926,25 +1092,33 @@ const Home: React.FC = () => {
               title="Three findings from the record"
               caption="Each finding ends with the verdict the evidence supports."
             />
-            <Reveal>
-              <blockquote className="dark-quote">
-                “I learn by shipping. Every stage produced a real product — and everything that
-                ships gets verified before it reaches users.”
-              </blockquote>
-            </Reveal>
-            <div className="why-list">
-              {WHY.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.06}>
-                  <article className="why-row">
-                    <span className="why-index">Finding {String(i + 1).padStart(2, '0')}</span>
-                    <div className="why-main">
-                      <h3>{w.title}</h3>
-                      <p>{w.description}</p>
-                    </div>
-                    <span className="verdict">{w.verdict}</span>
-                  </article>
+            <div className="manifesto-grid">
+              <div className="manifesto-sticky">
+                <Reveal>
+                  <blockquote className="dark-quote">
+                    “I learn by shipping. Every stage produced a real product — and everything
+                    that ships gets verified before it reaches users.”
+                  </blockquote>
+                  <p className="manifesto-note">
+                    <span className="sq" aria-hidden="true" />
+                    Three findings, each ending with the verdict the evidence supports.
+                  </p>
                 </Reveal>
-              ))}
+              </div>
+              <div className="why-list">
+                {WHY.map((w, i) => (
+                  <Reveal key={w.title} delay={i * 0.06}>
+                    <article className="why-row">
+                      <span className="why-index">Finding {String(i + 1).padStart(2, '0')}</span>
+                      <div className="why-main">
+                        <h3>{w.title}</h3>
+                        <p>{w.description}</p>
+                      </div>
+                      <span className="verdict">{w.verdict}</span>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -997,6 +1171,11 @@ const Home: React.FC = () => {
         <div className="wrap footer-inner">
           <span>Faisal Alfarizi, AI-Native Product Builder</span>
           <span className="colophon">Tasikmalaya, Indonesia. Shipping since 2021.</span>
+        </div>
+        <div className="footer-wordmark" aria-hidden="true">
+          <span>
+            FAISAL<span className="sq sq-big" />
+          </span>
         </div>
       </footer>
 
