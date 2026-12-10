@@ -1110,9 +1110,11 @@ const Home: React.FC = () => {
             </defs>
             {/* warm atmosphere above the planet limb, top right */}
             <path d="M960 -40 C 1170 28, 1340 112, 1470 238 L1470 -40 Z" fill="url(#limbSky)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#e8a06c" strokeWidth="90" opacity="0.2" filter="url(#blurWide)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#f2b98a" strokeWidth="26" opacity="0.36" filter="url(#blurHalo)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#ffdcae" strokeWidth="3.2" opacity="0.9" filter="url(#blurRim)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#e8a06c" strokeWidth="110" opacity="0.24" filter="url(#blurWide)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#f2b98a" strokeWidth="30" opacity="0.42" filter="url(#blurHalo)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#ffdcae" strokeWidth="3.2" opacity="0.95" filter="url(#blurRim)" />
+            {/* soft light pool where the glass panel floats */}
+            <ellipse cx="1060" cy="430" rx="330" ry="210" fill="#f2b98a" opacity="0.07" filter="url(#blurWide)" />
             {/* dark curved surface along the bottom */}
             <ellipse cx="800" cy="692" rx="480" ry="92" fill="#e8a06c" opacity="0.1" filter="url(#blurWide)" />
             <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518 L1470 930 L-30 930 Z" fill="url(#surfaceGrad)" />
@@ -1186,7 +1188,7 @@ const Home: React.FC = () => {
             </div>
 
             <Reveal delay={0.2} className="hero-panel-wrap">
-              <Parallax speed={0.6}>
+              <Parallax speed={0.32}>
                 <HeroDashboard />
               </Parallax>
             </Reveal>
