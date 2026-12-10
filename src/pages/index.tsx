@@ -7,13 +7,7 @@ import {
   useScroll,
   useSpring,
 } from 'framer-motion';
-import {
-  FaArrowUp,
-  FaArrowUpRightFromSquare,
-  FaEnvelope,
-  FaGithub,
-  FaTelegram,
-} from 'react-icons/fa6';
+import { FaArrowUp, FaEnvelope, FaGithub, FaTelegram } from 'react-icons/fa6';
 import dynamic from 'next/dynamic';
 import CutawayStudio from '../components/CutawayStudio';
 
@@ -42,10 +36,10 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 22 }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -100,20 +94,24 @@ function FigHead({
   fig,
   title,
   caption,
+  split = false,
 }: {
   fig: string;
   title: string;
   caption: string;
+  split?: boolean;
 }) {
   return (
-    <div className="fig-head">
+    <div className={`fig-head ${split ? 'fig-head-split' : ''}`}>
       <Reveal>
         <div className="fig-kicker">
           <span className="fig-no">{fig}</span>
           <span className="fig-rule" aria-hidden="true" />
         </div>
-        <h2>{title}</h2>
-        <p className="fig-caption">{caption}</p>
+        <div className="fig-head-body">
+          <h2>{title}</h2>
+          <p className="fig-caption">{caption}</p>
+        </div>
       </Reveal>
     </div>
   );
@@ -122,20 +120,14 @@ function FigHead({
 /* ---------- data (unchanged, honest) ---------- */
 
 const STATS = [
-  { figure: 186, suffix: '', label: 'API routes in the BinaHub platform', note: 'largest single system', tone: 'red' },
-  { figure: 107, suffix: '', label: 'Database migrations shipped', note: 'schema kept in lockstep', tone: 'blue' },
-  { figure: 60, suffix: '+', label: 'Automated tests guarding WUUS', note: 'run on every change', tone: 'blue' },
-  { figure: 18, suffix: '', label: 'EVM chains integrated in MultiChainGM', note: 'one integration layer', tone: 'blue' },
+  { figure: 186, suffix: '', label: 'API routes in the BinaHub platform', note: 'BinaHub API, in production', tone: 'red' },
+  { figure: 107, suffix: '', label: 'Database migrations shipped', note: 'BinaHub schema history', tone: 'blue' },
+  { figure: 60, suffix: '+', label: 'Automated tests guarding WUUS', note: 'WUUS test suite, runs in CI', tone: 'blue' },
+  { figure: 18, suffix: '', label: 'EVM chains integrated in MultiChainGM', note: 'one shared integration layer', tone: 'blue' },
 ] as const;
 
 const STAT_MAX = 200;
 const TICKS = [0, 50, 100, 150, 200];
-
-const STACK = [
-  'Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Node.js',
-  'AI agents', 'Codex', 'Tailwind CSS', 'Resend', 'Vercel', 'Docker',
-  'Ethers.js', 'GraphQL', 'MongoDB', 'GitHub Actions',
-];
 
 const SKILLS: Array<{ title: string; items: string[] }> = [
   {
@@ -149,7 +141,7 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
   },
   {
     title: 'Frontend Development',
-    items: ['React', 'Next.js', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'],
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
     title: 'Backend & API',
@@ -160,8 +152,7 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
     items: [
       'Resend for emails and reporting',
       'Automated business reporting workflows',
-      'Composio integration roadmap',
-      'AI lead generation roadmap',
+      'Inquiry-to-email pipelines with cron follow-up',
     ],
   },
   {
@@ -213,7 +204,7 @@ const PROJECTS: Array<{
     title: 'WUUS',
     status: 'Live',
     description:
-      'Full-stack web studio for Indonesian SMEs: Supabase backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales chat with admin panel, and ~60 automated tests.',
+      'Full-stack web studio for Indonesian SMEs: Supabase backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales chat with admin panel, and 60+ automated tests.',
     demoLink: 'https://webuntukusaha.com',
     repoLink: 'https://github.com/faisalfarizi22/wuus',
     tags: ['Live product', 'Full-stack', 'Automation'],
@@ -271,6 +262,20 @@ const PROJECTS: Array<{
   },
 ];
 
+/* One deliberate background crop per exhibit, matched to the product:
+   flagship stack for BinaHub, studio for the studio product, night streaks
+   for the multi-chain product, the chip layer for the chess engine. */
+const EXHIBIT_VISUALS = [
+  { src: '/art/flagship-hero.webp', pos: 'center 38%' },
+  { src: '/art/flagship-studio.webp', pos: 'center 42%' },
+  { src: '/art/flagship-dark.webp', pos: 'center 62%' },
+  { src: '/art/flagship-hero.webp', pos: 'center 88%' },
+  { src: '/art/flagship-texture.webp', pos: 'center 30%' },
+  { src: '/art/flagship-hero.webp', pos: 'center 8%' },
+  { src: '/art/flagship-studio.webp', pos: 'center 78%' },
+  { src: '/art/flagship-texture.webp', pos: 'center 72%' },
+] as const;
+
 /* Trajectory as a slope chart. Y is a schematic "scope of shipped work" —
    labelled as such on the chart; the years and notes are the real record. */
 const PATH = [
@@ -282,21 +287,21 @@ const PATH = [
 
 const WHY = [
   {
-    title: 'Ships Complete Products Solo',
+    title: 'BinaHub runs in production, built solo from zero',
     description:
-      'I built BinaHub from zero alone and run it in production — API, database, portals, and automation included. You get a finished, working product, not a prototype that needs rescuing.',
+      'API, database, consultant portal, and automation included — a finished product operated daily, not a prototype that needs rescuing. WUUS and MultiChainGM shipped the same way.',
     verdict: 'Verdict: finished systems, not prototypes',
   },
   {
-    title: 'AI-Directed, Human-Verified',
+    title: 'Agents write the code; tests and CI decide what ships',
     description:
-      'AI agents write the code; I own the architecture, the verification, and the outcome — automated tests, CI gates, webhook security, and honest status reporting on every delivery.',
+      'I own the architecture and the verification: 60+ automated tests on WUUS, CI quality gates, HMAC webhook checks, and strict CSP/HSTS headers on production systems.',
     verdict: 'Verdict: verified before it ships',
   },
   {
-    title: 'Business Automation Focus',
+    title: 'Automation taken from real workflows, not demos',
     description:
-      'From AI assessment and report generation to sales-chat and proposal automation, I build systems that remove manual work from real business workflows — the same systems running inside BinaHub today.',
+      'AI assessment, report generation, sales chat, and proposal automation — built for BinaHub and WUUS operations first, then offered to clients as scoped, milestone-based work.',
     verdict: 'Verdict: manual work removed',
   },
 ];
@@ -382,15 +387,11 @@ function SlopeChart() {
       <svg viewBox={`0 0 ${W} ${H}`} className="slope-svg" aria-hidden="true">
         {[0, 25, 50, 75, 100].map((g) => {
           const y = PAD.t + (1 - g / 100) * (H - PAD.t - PAD.b);
-          return (
-            <g key={g}>
-              <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} className="slope-grid" />
-              <text x={PAD.l - 8} y={y + 4} className="slope-tick" textAnchor="end">
-                {g}
-              </text>
-            </g>
-          );
+          return <line key={g} x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} className="slope-grid" />;
         })}
+        <text x={PAD.l} y={16} className="slope-axis-label">
+          Scope of shipped work
+        </text>
         <motion.path
           d={line}
           className="slope-line"
@@ -403,7 +404,7 @@ function SlopeChart() {
         {PATH.map((p, i) => (
           <g key={p.year}>
             {i === PATH.length - 1 && (
-              <circle cx={xs[i]} cy={ys[i]} r={7} className="slope-pulse" aria-hidden="true" />
+              <circle cx={xs[i]} cy={ys[i]} r={13} className="slope-ring" aria-hidden="true" />
             )}
             <motion.circle
               cx={xs[i]}
@@ -505,11 +506,7 @@ function StackTeardown() {
             <h3>{layer.name}</h3>
             <p className="stack-layer-note">{layer.note}</p>
           </div>
-          <p className="stack-layer-items">
-            {layer.items.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </p>
+          <p className="stack-layer-items">{layer.items.join(', ')}</p>
         </motion.article>
       ))}
       <p className="chart-scale">
@@ -547,7 +544,7 @@ const Home: React.FC = () => {
         <div className="wrap topbar-inner">
           <a className="wordmark" href="#home" onClick={(e) => { e.preventDefault(); go('home'); }}>
             Faisal Alfarizi
-            <span className="wordmark-sub">Portfolio record · 2027</span>
+            <span className="wordmark-sub">Portfolio record, 2027 edition</span>
           </a>
           <nav className="topnav" aria-label="Sections">
             <a href="#evidence" onClick={(e) => { e.preventDefault(); go('evidence'); }}>Evidence</a>
@@ -580,11 +577,7 @@ const Home: React.FC = () => {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <Reveal>
-                <p className="hero-kicker">
-                  <span className="kicker-dot" aria-hidden="true" />
-                  AI-Native Product Builder — Tasikmalaya, Indonesia
-                  <span className="kicker-coord">07°19′S 108°13′E</span>
-                </p>
+                <p className="hero-kicker">AI-Native Product Builder, Tasikmalaya, Indonesia</p>
               </Reveal>
               <Reveal delay={0.08}>
                 <h1 className="hero-title">
@@ -607,11 +600,10 @@ const Home: React.FC = () => {
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="hero-sub">
-                  I direct AI coding agents to ship complete web and AI products — architecture,
-                  backend, frontend, automation, deployment — and I verify everything that ships.
-                  My flagship proof is <strong>BinaHub</strong>, a business platform I built solo
-                  from zero and operate in production today. This page is the record: every number
-                  below is measured, every exhibit is live.
+                  I direct AI coding agents to ship complete web and AI products, and I verify
+                  everything before it reaches users. The proof is <strong>BinaHub</strong>: a
+                  business platform I built solo from zero, now running in production with a
+                  186-route API and 107 database migrations.
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
@@ -625,26 +617,10 @@ const Home: React.FC = () => {
                 </div>
               </Reveal>
               <Reveal delay={0.32}>
-                <div className="hero-meta">
-                  <span className="avail">
-                    <span className="status-dot" aria-hidden="true" />
-                    Remote — open for contract &amp; freelance
-                  </span>
-                  <span className="hero-socials">
-                    <a className="icon-link" href="mailto:faisal.alfariziak@gmail.com" aria-label="Email">
-                      <FaEnvelope />
-                    </a>
-                    <a className="icon-link" href="https://github.com/faisalfarizi22" target="_blank" rel="noopener noreferrer" aria-label="GitHub — faisalfarizi22">
-                      <FaGithub />
-                    </a>
-                    <a className="icon-link" href="https://github.com/GM-Builder" target="_blank" rel="noopener noreferrer" aria-label="GitHub — GM-Builder">
-                      <FaGithub />
-                    </a>
-                    <a className="icon-link" href="https://t.me/beurchef" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                      <FaTelegram />
-                    </a>
-                  </span>
-                </div>
+                <p className="hero-meta">
+                  <span className="status-dot" aria-hidden="true" />
+                  Remote, open for contract and freelance work. Contact details in Fig. 08.
+                </p>
               </Reveal>
             </div>
 
@@ -653,27 +629,23 @@ const Home: React.FC = () => {
                 <RegMarks />
                 <div className="teardown-frame">
                   <TeardownScene />
-                  <span className="teardown-tag tag-ui" aria-hidden="true">01 · Interface</span>
-                  <span className="teardown-tag tag-api" aria-hidden="true">02 · API</span>
-                  <span className="teardown-tag tag-data" aria-hidden="true">03 · Data</span>
-                  <span className="teardown-tag tag-ai" aria-hidden="true">04 · AI core</span>
+                  <span className="teardown-tag tag-ui" aria-hidden="true">01 — Interface</span>
+                  <span className="teardown-tag tag-api" aria-hidden="true">02 — API</span>
+                  <span className="teardown-tag tag-data" aria-hidden="true">03 — Data</span>
+                  <span className="teardown-tag tag-ai" aria-hidden="true">04 — AI core</span>
                 </div>
                 <figcaption className="teardown-caption">
                   <span>Fig. 00 — Every product, taken apart</span>
-                  <span className="panel-stamp">Verified</span>
+                  <span className="caption-hint">Drag to rotate, scroll to separate</span>
                 </figcaption>
                 <dl className="record-list record-compact">
                   <div>
                     <dt>Flagship</dt>
-                    <dd>BinaHub — live in production</dd>
-                  </div>
-                  <div>
-                    <dt>Measured</dt>
-                    <dd>186 routes · 107 migrations · 60+ tests</dd>
+                    <dd>BinaHub, live in production</dd>
                   </div>
                   <div>
                     <dt>Exhibits</dt>
-                    <dd>8 shipped products, demos clickable</dd>
+                    <dd>8 shipped products, each with a live demo or code link</dd>
                   </div>
                 </dl>
               </figure>
@@ -686,25 +658,14 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 01"
-              title="Measured output, drawn to scale."
-              caption="Four numbers from systems in production today. One shared axis, true values, notes pinned where the record turns."
+              title="Measured output, drawn to scale"
+              caption="Four numbers from systems in production today, on one shared 0–200 axis. Each note names the system the number comes from."
             />
             <Reveal>
               <div className="chart-panel chart-panel-contour">
                 <RegMarks />
                 <StatChart />
               </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="stack-line">
-                <span className="stack-label">Instruments in use</span>
-                {STACK.map((name, i) => (
-                  <React.Fragment key={name}>
-                    {i > 0 && <span className="sep" aria-hidden="true">·</span>}
-                    {name}
-                  </React.Fragment>
-                ))}
-              </p>
             </Reveal>
           </div>
         </section>
@@ -714,8 +675,9 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 02"
-              title="The builder, in cutaway."
-              caption="One studio, three floors: the bench where products are built, the systems that keep them running, and the observatory that decides what to build next."
+              title="The builder, in cutaway"
+              caption="One studio in section: where products are built, where they are kept running, and where the next one is chosen."
+              split
             />
             <div className="builder-grid">
               <Reveal className="builder-figure-wrap">
@@ -726,41 +688,41 @@ const Home: React.FC = () => {
                   </div>
                   <figcaption className="teardown-caption">
                     <span>Section A–A′ — the studio, cut open</span>
-                    <span className="panel-stamp blue">Cutaway</span>
+                    <span className="caption-hint">Hover a floor to lift it</span>
                   </figcaption>
                 </figure>
               </Reveal>
               <div className="builder-floors">
                 <Reveal delay={0.05}>
                   <article className="floor-card">
-                    <span className="floor-no">Floor 01 — Ground</span>
-                    <h3>The bench: build</h3>
+                    <span className="floor-no">Floor 01, ground</span>
+                    <h3>Build</h3>
                     <p>
-                      Where products are made. I direct AI coding agents at the bench — Next.js,
-                      TypeScript, and full-stack implementation — and ship a real product at every
+                      Where products are made. I direct AI coding agents through Next.js,
+                      TypeScript, and full-stack implementation, shipping a real product at every
                       stage, from the first static sites in 2021 to production platforms today.
                     </p>
                   </article>
                 </Reveal>
                 <Reveal delay={0.12}>
                   <article className="floor-card">
-                    <span className="floor-no">Floor 02 — Middle</span>
-                    <h3>The racks: systems</h3>
+                    <span className="floor-no">Floor 02, middle</span>
+                    <h3>Systems</h3>
                     <p>
-                      Where products stay alive. APIs, databases, migrations, automation pipelines,
-                      and the verification layer — 60+ automated tests, CI gates, and webhook
-                      security — that keeps BinaHub and WUUS running in production.
+                      Where products stay alive: APIs, databases, migrations, and automation
+                      pipelines, held up by 60+ automated tests, CI gates, and webhook security on
+                      BinaHub and WUUS.
                     </p>
                   </article>
                 </Reveal>
                 <Reveal delay={0.19}>
                   <article className="floor-card">
-                    <span className="floor-no">Floor 03 — Observatory</span>
-                    <h3>The dome: vision</h3>
+                    <span className="floor-no">Floor 03, observatory</span>
+                    <h3>Vision</h3>
                     <p>
-                      Where the next product is chosen. Five years of shipping taught me to read
-                      the market like a chart: business diagnosis, AI assessment, and outcome-first
-                      scoping — so what gets built is what the business actually needs.
+                      Where the next product is chosen. Five years of shipping taught me to scope
+                      from the business outcome first: diagnosis and AI assessment before code, so
+                      what gets built is what the business needs.
                     </p>
                   </article>
                 </Reveal>
@@ -774,8 +736,8 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 03"
-              title="The instruments behind the products."
-              caption="Chosen for shipping. Verified in production. First the exploded stack — then the full spec sheet, row by row."
+              title="The stack, layer by layer"
+              caption="The same four layers as Fig. 00, taken apart. The full tool list follows as a spec sheet."
             />
             <Reveal>
               <StackTeardown />
@@ -791,11 +753,7 @@ const Home: React.FC = () => {
                   <article className="spec-row">
                     <span className="spec-index">{String(i + 1).padStart(2, '0')}</span>
                     <h3>{s.title}</h3>
-                    <p className="spec-items">
-                      {s.items.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
-                    </p>
+                    <p className="spec-items">{s.items.join(', ')}</p>
                   </article>
                 </Reveal>
               ))}
@@ -808,8 +766,9 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 04"
-              title="Real products at every stage."
-              caption="Two records, held side by side: the production work, and the self-taught path that produced it."
+              title="Production work and the path to it"
+              caption="Record A is the work now running in production. Record B is the self-taught path that produced it."
+              split
             />
             <div className="exp-grid">
               <Reveal>
@@ -819,7 +778,7 @@ const Home: React.FC = () => {
                     <span className="period">2024 — Present</span>
                     <span className="panel-stamp">Record A</span>
                   </div>
-                  <h3>AI-Native Product Builder — BinaHub &amp; Independent Products</h3>
+                  <h3>AI-native product builder: BinaHub and independent products</h3>
                   <p className="exp-intro">
                     Building and operating complete web and AI products solo, directing AI coding
                     agents end to end: architecture, implementation, verification, and deployment.
@@ -833,7 +792,7 @@ const Home: React.FC = () => {
                     <li>
                       <strong>WUUS</strong>, a full-stack web studio for Indonesian SMEs: Supabase
                       backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales
-                      chat with admin, and ~60 automated tests.
+                      chat with admin, and 60+ automated tests.
                     </li>
                     <li>
                       <strong>MultiChainGM (GannetX)</strong>, iterated for a year: multi-chain GM
@@ -856,7 +815,7 @@ const Home: React.FC = () => {
                     <span className="period">2021 — Present</span>
                     <span className="panel-stamp blue">Record B</span>
                   </div>
-                  <h3>Self-Taught Path — Bootcamp to AI-Directed Development</h3>
+                  <h3>Self-taught path: bootcamp to AI-directed development</h3>
                   <p className="exp-intro">
                     No formal IT background. Started with a free one-month full-stack bootcamp in
                     2021, taught myself HTML and Next.js from YouTube, then moved through
@@ -895,29 +854,16 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 05"
-              title="Exhibits 01–08: eight shipped products."
-              caption="Each exhibit is catalogued like evidence: number, status stamp, and the links that let you verify it yourself. Every demo below is live."
+              title="Exhibits 01–08: eight shipped products"
+              caption="Exhibit 01 is the flagship. Each exhibit links to its live demo or code, so every claim on this page can be checked."
             />
             <div className="project-grid">
               {PROJECTS.map((p, i) => (
-                <Reveal key={p.title} delay={(i % 2) * 0.08}>
-                  <article className="exhibit">
-                    <div className={`exhibit-visual visual-${i % 4}`} aria-hidden="true">
+                <Reveal key={p.title} delay={(i % 2) * 0.06} className={i === 0 ? 'exhibit-lead-wrap' : undefined}>
+                  <article className={`exhibit ${i === 0 ? 'exhibit-lead' : ''}`}>
+                    <div className="exhibit-visual" aria-hidden="true">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          i % 4 === 0
-                            ? '/art/flagship-texture.webp'
-                            : i % 4 === 1
-                              ? '/art/flagship-hero.webp'
-                              : i % 4 === 2
-                                ? '/art/flagship-texture.webp'
-                                : '/art/flagship-studio.webp'
-                        }
-                        alt=""
-                        loading="lazy"
-                      />
-                      <span className="exhibit-visual-no">{String(i + 1).padStart(2, '0')}</span>
+                      <img src={EXHIBIT_VISUALS[i].src} alt="" loading="lazy" style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
                     </div>
                     <div className="exhibit-strip">
                       <span className="exhibit-no">Exhibit {String(i + 1).padStart(2, '0')}</span>
@@ -925,15 +871,10 @@ const Home: React.FC = () => {
                     </div>
                     <h3>{p.title}</h3>
                     <p>{p.description}</p>
-                    <div className="exhibit-tags">
-                      {p.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
                     <div className="exhibit-links">
                       {p.demoLink && (
                         <a href={p.demoLink} target="_blank" rel="noopener noreferrer">
-                          Live demo <FaArrowUpRightFromSquare className="link-arrow" />
+                          Live demo
                         </a>
                       )}
                       {p.repoLink && (
@@ -954,8 +895,8 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 06"
-              title="The trajectory, plotted."
-              caption="“I learn by shipping: every stage produced a real product, from static sites to Web3 dApps to the platform I now operate in production.”"
+              title="The trajectory, plotted"
+              caption="2021 to now: bootcamp, self-taught Next.js, AI-assisted coding, then AI-directed development with human verification."
             />
             <Reveal>
               <div className="chart-panel">
@@ -982,8 +923,8 @@ const Home: React.FC = () => {
           <div className="wrap">
             <FigHead
               fig="Fig. 07"
-              title="What I bring to your project."
-              caption="Three findings, each with its verdict stamped after the evidence — not before it."
+              title="Three findings from the record"
+              caption="Each finding ends with the verdict the evidence supports."
             />
             <Reveal>
               <blockquote className="dark-quote">
@@ -991,13 +932,15 @@ const Home: React.FC = () => {
                 ships gets verified before it reaches users.”
               </blockquote>
             </Reveal>
-            <div className="why-grid">
+            <div className="why-list">
               {WHY.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.08}>
-                  <article className="why-card">
+                <Reveal key={w.title} delay={i * 0.06}>
+                  <article className="why-row">
                     <span className="why-index">Finding {String(i + 1).padStart(2, '0')}</span>
-                    <h3>{w.title}</h3>
-                    <p>{w.description}</p>
+                    <div className="why-main">
+                      <h3>{w.title}</h3>
+                      <p>{w.description}</p>
+                    </div>
                     <span className="verdict">{w.verdict}</span>
                   </article>
                 </Reveal>
@@ -1014,9 +957,9 @@ const Home: React.FC = () => {
                 <RegMarks />
                 <div className="panel-head">
                   <span>Fig. 08 — Correspondence</span>
-                  <span className="panel-stamp">Open</span>
+                  <span>Remote, Indonesia (UTC+7)</span>
                 </div>
-                <h2 className="contact-title">Let&apos;s build your product together.</h2>
+                <h2 className="contact-title">Have a product to ship? Start with the outcome.</h2>
                 <p className="contact-sub">
                   Have an MVP to ship, a workflow to automate, or AI features to add? Tell me the
                   outcome you need — I reply with a scoped plan, fixed milestones, and honest
@@ -1052,10 +995,8 @@ const Home: React.FC = () => {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Faisal Alfarizi — AI-Native Product Builder</span>
-          <span className="colophon">
-            Tasikmalaya, Indonesia · Shipping since 2021 · Record compiled 2027
-          </span>
+          <span>Faisal Alfarizi, AI-Native Product Builder</span>
+          <span className="colophon">Tasikmalaya, Indonesia. Shipping since 2021.</span>
         </div>
       </footer>
 
