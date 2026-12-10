@@ -10,7 +10,7 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({
   children,
   title = 'Faisal Alfarizi | AI-Native Product Builder',
-  description = 'AI-Native Product Builder — Web & AI Products, End to End. Builder of BinaHub, WUUS, and MultiChainGM.',
+  description = 'AI-Native Product Builder: Web & AI Products, End to End. Builder of BinaHub, WUUS, and MultiChainGM.',
 }) => {
   return (
     <>
