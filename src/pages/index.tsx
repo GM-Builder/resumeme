@@ -10,7 +10,6 @@ import {
 } from 'framer-motion';
 import { FaArrowUp, FaEnvelope, FaGithub, FaTelegram } from 'react-icons/fa6';
 import dynamic from 'next/dynamic';
-import CutawayStudio from '../components/CutawayStudio';
 
 const TeardownScene = dynamic(() => import('../components/TeardownScene'), {
   ssr: false,
@@ -211,9 +210,10 @@ const STATS = [
 const STAT_MAX = 200;
 const TICKS = [0, 50, 100, 150, 200];
 
-const SKILLS: Array<{ title: string; items: string[] }> = [
+const SKILLS: Array<{ title: string; note: string; items: string[] }> = [
   {
     title: 'AI Engine & Integration',
+    note: 'Model routing and agentic workflows wired into real products.',
     items: [
       'OpenRouter / 9Router model routing',
       'Custom agentic architecture',
@@ -223,14 +223,17 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
   },
   {
     title: 'Frontend Development',
+    note: 'Interfaces that stay fast and readable under real content.',
     items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
     title: 'Backend & API',
+    note: 'APIs with auth, contracts, and room to grow.',
     items: ['Node.js', 'Authentication', 'API integration', 'RESTful APIs'],
   },
   {
     title: 'Automation Stack',
+    note: 'Pipelines that remove manual work from operations.',
     items: [
       'Resend for emails and reporting',
       'Automated business reporting workflows',
@@ -239,6 +242,7 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
   },
   {
     title: 'Security & Best Practices',
+    note: 'Verification gates that decide what ships.',
     items: [
       'Webhook signature verification (HMAC)',
       'Strict CSP / HSTS headers',
@@ -247,18 +251,22 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
   },
   {
     title: 'Web3 Integration (Frontend)',
+    note: 'Wallet and contract integration, frontend and integration layer.',
     items: ['Ethers.js', 'web3.js', 'Thirdweb SDK', 'EVM wallet & contract integration'],
   },
   {
     title: 'Graph Protocol & Subgraph',
+    note: 'Indexed on-chain data, queried cleanly.',
     items: ['Subgraph', 'GraphQL', 'Data indexing'],
   },
   {
     title: 'NoSQL Databases',
+    note: 'Document stores for product data that changes shape.',
     items: ['MongoDB', 'Mongoose', 'Atlas'],
   },
   {
     title: 'Infrastructure & DevOps',
+    note: 'Releases and hosting kept boring and reliable.',
     items: ['GitHub', 'Docker', 'VPS'],
   },
 ];
@@ -266,6 +274,9 @@ const SKILLS: Array<{ title: string; items: string[] }> = [
 const PROJECTS: Array<{
   title: string;
   status: string;
+  category: string;
+  resultMain: string;
+  resultSub: string;
   description: string;
   demoLink?: string;
   repoLink?: string;
@@ -275,6 +286,9 @@ const PROJECTS: Array<{
   {
     title: 'BinaHub',
     status: 'Live',
+    category: 'AI platform',
+    resultMain: 'A business platform running in production.',
+    resultSub: '186 API routes, 107 migrations, consultant portal, 90-day client program.',
     description:
       'Business diagnosis & development platform built solo from zero and operated in production: 186-route API, 107 migrations, consultant portal, AI assessment workflows, and a 90-day client program.',
     demoLink: 'https://binahub.id',
@@ -285,6 +299,9 @@ const PROJECTS: Array<{
   {
     title: 'BinaHub AMS',
     status: 'Live',
+    category: 'Platform',
+    resultMain: 'Associate operations in one system.',
+    resultSub: 'Profiles, capability scoring, assignments, and self-evaluation.',
     description:
       'Associate Management System for the BinaHub consultant network: professional profiles, capability scoring, assignment tracking, and self-evaluation — from registration to assignment in one platform.',
     demoLink: 'https://ams.binahub.id',
@@ -293,6 +310,9 @@ const PROJECTS: Array<{
   {
     title: 'Spiritual Leadership Journey (SLJ)',
     status: 'Live',
+    category: 'Program platform',
+    resultMain: 'A 90-day transformation program, online.',
+    resultSub: '30/60/90-day stages with trial onboarding and session booking.',
     description:
       'A 90-day guided transformation program platform (30/60/90-day stages) with trial onboarding and discovery-session booking — the digital home of the SLJ program.',
     demoLink: 'https://journey.binahub.id',
@@ -301,6 +321,9 @@ const PROJECTS: Array<{
   {
     title: 'WUUS',
     status: 'Live',
+    category: 'Full-stack studio',
+    resultMain: 'An SME web studio with a real backend.',
+    resultSub: 'Supabase, inquiry-to-email pipeline, sales chat, 60+ tests.',
     description:
       'Full-stack web studio for Indonesian SMEs: Supabase backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales chat with admin panel, and 60+ automated tests.',
     demoLink: 'https://webuntukusaha.com',
@@ -310,6 +333,9 @@ const PROJECTS: Array<{
   {
     title: 'MultiChainGM (GannetX)',
     status: 'Live',
+    category: 'Web3 frontend',
+    resultMain: 'One product, iterated for a full year.',
+    resultSub: 'GM tracking across 18 EVM chains with token tooling.',
     description:
       'Multi-chain Web3 utility product iterated for a year: GM tracking across 18 EVM chains, token tooling, and an AI-assisted contract builder UI. Frontend and integration layer.',
     demoLink: 'https://multichain-gm.vercel.app',
@@ -319,6 +345,9 @@ const PROJECTS: Array<{
   {
     title: 'tiny-chess-4k',
     status: 'Bounty',
+    category: 'AI agent bounty',
+    resultMain: 'A 4 KB chess engine that won its bounty.',
+    resultSub: 'Built by directing an AI agent; $500 USDC on make.fun.',
     description:
       "A 4 KB Python chess engine (PeSTO evaluation, PVS, null-move pruning, LMR) built by directing an AI coding agent for make.fun's 'strongest chess engine in 4 KB' bounty — $500 in USDC.",
     repoLink: 'https://github.com/GM-Builder/tiny-chess-4k',
@@ -328,6 +357,9 @@ const PROJECTS: Array<{
   {
     title: 'make.fun Getting Started',
     status: 'Guide',
+    category: 'Guide',
+    resultMain: 'A field guide to agent bounties.',
+    resultSub: 'Written from first-hand bounty experience.',
     description:
       'Step-by-step guide to earning USDC bounties on make.fun with an AI coding agent — written from first-hand bounty experience.',
     repoLink: 'https://github.com/GM-Builder/makefun-getting-started',
@@ -336,6 +368,9 @@ const PROJECTS: Array<{
   {
     title: 'Veloprome',
     status: 'Live',
+    category: 'Live product',
+    resultMain: 'A prompt bank people reuse daily.',
+    resultSub: 'Collect, organize, and reuse high-value AI prompts.',
     description:
       'A prompt bank platform for collecting, organizing, and reusing high-value AI prompts across business, development, and automation workflows.',
     demoLink: 'https://veloprome.com',
@@ -345,6 +380,9 @@ const PROJECTS: Array<{
   {
     title: 'AI Website Builder (Beta)',
     status: 'Beta',
+    category: 'AI builder',
+    resultMain: 'From business brief to site code.',
+    resultSub: 'PRD and code generation with a credit system.',
     description:
       'AI website builder for WebUntukUsaha: generates a PRD and site code from a business brief, with a credit system — built to connect with Veloprome prompts.',
     demoLink: 'https://build.webuntukusaha.com',
@@ -571,143 +609,158 @@ const LAYERS = [
   },
 ] as const;
 
-function StackTeardown() {
-  const reduce = useReducedMotion();
-  const [active, setActive] = useState<number | null>(null);
-  return (
-    <div className="stack-teardown" role="group" aria-label="Exploded view of the product stack: interface, API and backend, data, and AI core layers.">
-      <div className="stack-axis" aria-hidden="true" />
-      {LAYERS.map((layer, i) => (
-        <motion.article
-          key={layer.name}
-          className={`stack-layer ${layer.tone} ${active === i ? 'active' : ''}`}
-          initial={reduce ? false : { y: -i * 26, opacity: 0.85 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.9, delay: i * 0.12, ease: EASE }}
-          onMouseEnter={() => setActive(i)}
-          onMouseLeave={() => setActive(null)}
-          onFocus={() => setActive(i)}
-          onBlur={() => setActive(null)}
-          tabIndex={0}
-          style={{ zIndex: LAYERS.length - i }}
-        >
-          <span className="stack-layer-no">{layer.no}</span>
-          <div className="stack-layer-main">
-            <h3>{layer.name}</h3>
-            <p className="stack-layer-note">{layer.note}</p>
-          </div>
-          <p className="stack-layer-items">{layer.items.join(', ')}</p>
-        </motion.article>
-      ))}
-      <p className="chart-scale">
-        Exploded view: the same four layers as the hero teardown. Hover or focus a layer to lift it out of
-        the stack. Full instrument list below.
-      </p>
-    </div>
-  );
-}
-
 /* Exhibits as a stacked 3D carousel on a dark block: the active card sits
    flat in front, its neighbours tilt away. Auto-rotates gently, pauses on
    hover or focus, and stays still under reduced motion. */
-function ExhibitCarousel() {
+/* ---------- projects: full-width image strip (Kretya pattern) ---------- */
+
+function ProjectStrip() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const n = PROJECTS.length;
-
   const goTo = (i: number) => setIndex(((i % n) + n) % n);
 
   useEffect(() => {
     if (reduce || paused) return;
-    const t = setInterval(() => setIndex((v) => (v + 1) % n), 5600);
+    const t = setInterval(() => setIndex((v) => (v + 1) % n), 6000);
     return () => clearInterval(t);
   }, [reduce, paused, n]);
 
-  const offset = (i: number) => {
-    let d = i - index;
-    if (d > n / 2) d -= n;
-    if (d < -n / 2) d += n;
-    return d;
-  };
+  const cur = PROJECTS[index];
+  const link = cur.demoLink ?? cur.repoLink;
 
   return (
     <div
-      className="carousel"
+      className="strip"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="carousel-stage">
-        {PROJECTS.map((p, i) => {
-          const d = offset(i);
-          const ad = Math.abs(d);
-          return (
-            <motion.article
-              key={p.title}
-              className={`exhibit exhibit-card ${d === 0 ? 'is-front' : ''}`}
-              aria-hidden={d !== 0}
-              animate={{
-                x: `${d * 54}%`,
-                scale: 1 - ad * 0.13,
-                rotateY: d * -17,
-                opacity: ad > 2 ? 0 : 1 - ad * 0.34,
-                zIndex: 10 - ad,
-              }}
-              transition={reduce ? { duration: 0 } : { duration: 0.65, ease: EASE }}
-              style={{ pointerEvents: d === 0 ? 'auto' : 'none', visibility: ad > 2 ? 'hidden' : 'visible' }}
-            >
-              <div className="exhibit-visual" aria-hidden="true">
-                <LazyImg src={EXHIBIT_VISUALS[i].src} style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
-              </div>
-              <div className="exhibit-strip">
-                <span className="exhibit-no">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
-                <span className={`exhibit-stamp ${p.record ? 'record' : ''}`}>{p.status}</span>
-              </div>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              <div className="exhibit-links">
-                {p.demoLink && (
-                  <a href={p.demoLink} target="_blank" rel="noopener noreferrer" tabIndex={d === 0 ? 0 : -1}>
-                    Live demo
-                  </a>
-                )}
-                {p.repoLink && (
-                  <a href={p.repoLink} target="_blank" rel="noopener noreferrer" tabIndex={d === 0 ? 0 : -1}>
-                    <FaGithub /> Code
-                  </a>
-                )}
-              </div>
-            </motion.article>
-          );
-        })}
-      </div>
-      <p className="carousel-live" aria-live="polite">
-        Project {index + 1} of {n}: {PROJECTS[index].title}
-      </p>
-      <div className="carousel-controls">
-        <button type="button" className="carousel-arrow" aria-label="Previous project" onClick={() => goTo(index - 1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" strokeWidth="1.8" /></svg>
-        </button>
-        <div className="carousel-dots">
-          {PROJECTS.map((p, i) => (
+      <div className="strip-viewport">
+        <motion.div
+          className="strip-track"
+          style={{ width: `${n * 50}%` }}
+          animate={{ x: `-${Math.min(index, n - 2) * (100 / n)}%` }}
+          transition={reduce ? { duration: 0 } : { duration: 0.7, ease: EASE }}
+        >
+          {PROJECTS.map((pr, i) => (
             <button
-              key={p.title}
+              key={pr.title}
               type="button"
-              className={`carousel-dot ${i === index ? 'active' : ''}`}
-              aria-label={`Show project ${i + 1}: ${p.title}`}
+              className={`strip-slide ${i === index ? 'is-active' : ''}`}
+              aria-label={`Show project ${i + 1}: ${pr.title}`}
               aria-current={i === index}
               onClick={() => goTo(i)}
-            />
+            >
+              <LazyImg src={EXHIBIT_VISUALS[i].src} style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
+            </button>
           ))}
+        </motion.div>
+      </div>
+      <div className="wrap">
+        <div className="strip-meta">
+          <div className="strip-meta-left">
+            <h3>{cur.title}</h3>
+            <p className="strip-cat">{cur.category} · {cur.status}</p>
+          </div>
+          <div className="strip-meta-right">
+            <p className="strip-result">
+              <span className="tone-ink">{cur.resultMain}</span>{' '}
+              <span className="tone-gray">{cur.resultSub}</span>
+            </p>
+            {link && (
+              <a className="pill-link" href={link} target="_blank" rel="noopener noreferrer">
+                Lihat proyek
+              </a>
+            )}
+          </div>
         </div>
-        <button type="button" className="carousel-arrow" aria-label="Next project" onClick={() => goTo(index + 1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" strokeWidth="1.8" /></svg>
-        </button>
+        <div className="strip-controls">
+          <span className="strip-count">{String(index + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
+          <div className="carousel-dots">
+            {PROJECTS.map((pr, i) => (
+              <button
+                key={pr.title}
+                type="button"
+                className={`carousel-dot ${i === index ? 'active' : ''}`}
+                aria-label={`Show project ${i + 1}: ${pr.title}`}
+                aria-current={i === index}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+          <div className="strip-arrows">
+            <button type="button" className="carousel-arrow" aria-label="Previous project" onClick={() => goTo(index - 1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" strokeWidth="1.8" /></svg>
+            </button>
+            <button type="button" className="carousel-arrow" aria-label="Next project" onClick={() => goTo(index + 1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" strokeWidth="1.8" /></svg>
+            </button>
+          </div>
+        </div>
+        <p className="carousel-live" aria-live="polite">
+          Project {index + 1} of {n}: {cur.title}
+        </p>
       </div>
     </div>
+  );
+}
+
+/* ---------- skills: interactive list with preview panel ---------- */
+
+function SkillsInteractive() {
+  const [active, setActive] = useState(0);
+  const s = SKILLS[active];
+  return (
+    <div className="skills-interactive">
+      <ul className="skills-names" role="tablist" aria-label="Skill areas">
+        {SKILLS.map((sk, i) => (
+          <li key={sk.title}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              className={`skill-name ${i === active ? 'is-active' : ''}`}
+              onClick={() => setActive(i)}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+            >
+              {sk.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="skills-preview" role="tabpanel">
+        <p className="skills-note">{s.note}</p>
+        <ul className="skills-items">
+          {s.items.map((it) => (
+            <li key={it}>{it}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- copy email ---------- */
+
+function CopyEmail({ className = '' }: { className?: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText('faisal.alfariziak@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = 'mailto:faisal.alfariziak@gmail.com';
+    }
+  };
+  return (
+    <button type="button" className={`copy-email ${className}`} onClick={copy} aria-live="polite">
+      {copied ? 'Email copied' : 'Copy email'}
+    </button>
   );
 }
 
@@ -726,8 +779,8 @@ const PROCESS: Array<{ title: string; line: string; icon: React.ReactNode }> = [
     ),
   },
   {
-    title: 'Direct the agents',
-    line: 'I own the architecture and direct AI coding agents through implementation, product by product.',
+    title: 'Direct the agents, verify the work',
+    line: 'I own the architecture and direct AI coding agents through implementation — then tests, CI gates, and security checks decide what ships.',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 19 C 5 12, 12 12, 12 6" fill="none" strokeWidth="1.4" />
@@ -737,34 +790,14 @@ const PROCESS: Array<{ title: string; line: string; icon: React.ReactNode }> = [
     ),
   },
   {
-    title: 'Verify before it ships',
-    line: 'Tests, CI gates, and security checks decide what reaches users — nothing ships on the agent’s word alone.',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3.5 L19 6 V11 C19 16, 15.8 19, 12 20.5 C8.2 19, 5 16, 5 11 V6 Z" fill="none" strokeWidth="1.4" />
-        <path d="M8.8 12 L11.2 14.4 L15.4 9.6" fill="none" strokeWidth="1.4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Deploy and operate',
-    line: 'Migrations, releases, and production care — the system keeps running after launch day.',
+    title: 'Deploy, operate, iterate',
+    line: 'Migrations and releases keep the system running after launch; production feedback becomes the next scoped milestone.',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="4.5" y="4.5" width="15" height="6" rx="1.5" fill="none" strokeWidth="1.4" />
         <rect x="4.5" y="13.5" width="15" height="6" rx="1.5" fill="none" strokeWidth="1.4" />
         <circle cx="8" cy="7.5" r="1" fill="currentColor" stroke="none" />
         <circle cx="8" cy="16.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Iterate from real use',
-    line: 'Feedback from production becomes the next scoped milestone, with honest timelines.',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M19.5 12 A7.5 7.5 0 1 1 17 6.2" fill="none" strokeWidth="1.4" />
-        <path d="M17.2 2.8 L17.1 6.4 L13.6 6.2" fill="none" strokeWidth="1.4" />
       </svg>
     ),
   },
@@ -801,10 +834,9 @@ const Home: React.FC = () => {
           </a>
           <nav className="topnav" aria-label="Sections">
             <a href="#evidence" onClick={(e) => { e.preventDefault(); go('evidence'); }}>Evidence</a>
-            <a href="#builder" onClick={(e) => { e.preventDefault(); go('builder'); }}>Builder</a>
-            <a href="#skills" onClick={(e) => { e.preventDefault(); go('skills'); }}>Instruments</a>
-            <a href="#experience" onClick={(e) => { e.preventDefault(); go('experience'); }}>Experience</a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); go('projects'); }}>Projects</a>
+            <a href="#skills" onClick={(e) => { e.preventDefault(); go('skills'); }}>Skills</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); go('about'); }}>About</a>
             <a href="#process" onClick={(e) => { e.preventDefault(); go('process'); }}>Process</a>
             <button type="button" className="btn btn-ink btn-small" onClick={() => go('contact')}>
               Get in touch
@@ -842,7 +874,7 @@ const Home: React.FC = () => {
               </Reveal>
               <Reveal delay={0.08}>
                 <h1 className="hero-title">
-                  <span className="hero-line">I build working</span>
+                  <span className="hero-line">I build <em className="accent-serif">working</em></span>
                   <span className="hero-line">
                     <span className="hero-underline">
                       AI products
@@ -916,200 +948,100 @@ const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* ---------- fig 02: the builder, in cutaway ---------- */}
-        <section className="section section-builder" id="builder">
+        {/* ---------- projects: full-width strip ---------- */}
+        <section className="section section-dark section-exhibits" id="projects">
           <div className="wrap">
             <SectionHead
               no="02"
-              label="The builder"
-              title="The builder, in cutaway"
-              caption="One studio in section: where products are built, where they are kept running, and where the next one is chosen."
-              split
+              label="Projects"
+              title="Nine shipped products"
+              caption="Every image is the live product itself. Open one and check the claim."
             />
-            <div className="builder-grid">
-              <Reveal className="builder-figure-wrap">
-                <figure className="cutaway-figure">
-                  <RegMarks />
-                  <div className="cutaway-frame">
-                    <CutawayStudio />
-                  </div>
-                  <figcaption className="teardown-caption">
-                    <span>Section A–A′ — the studio, cut open</span>
-                    <span className="caption-hint">Hover a floor to lift it</span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-              <div className="builder-floors">
-                <Reveal delay={0.05}>
-                  <article className="floor-card">
-                    <span className="floor-no">Floor 01, ground</span>
-                    <h3>Build</h3>
-                    <p>
-                      Where products are made. I direct AI coding agents through Next.js,
-                      TypeScript, and full-stack implementation, shipping a real product at every
-                      stage, from the first static sites in 2021 to production platforms today.
-                    </p>
-                  </article>
-                </Reveal>
-                <Reveal delay={0.12}>
-                  <article className="floor-card">
-                    <span className="floor-no">Floor 02, middle</span>
-                    <h3>Systems</h3>
-                    <p>
-                      Where products stay alive: APIs, databases, migrations, and automation
-                      pipelines, held up by 60+ automated tests, CI gates, and webhook security on
-                      BinaHub and WUUS.
-                    </p>
-                  </article>
-                </Reveal>
-                <Reveal delay={0.19}>
-                  <article className="floor-card">
-                    <span className="floor-no">Floor 03, observatory</span>
-                    <h3>Vision</h3>
-                    <p>
-                      Where the next product is chosen. Five years of shipping taught me to scope
-                      from the business outcome first: diagnosis and AI assessment before code, so
-                      what gets built is what the business needs.
-                    </p>
-                  </article>
-                </Reveal>
-              </div>
-            </div>
           </div>
+          <Reveal>
+            <ProjectStrip />
+          </Reveal>
         </section>
 
-        {/* ---------- fig 03: instruments ---------- */}
+        {/* ---------- skills ---------- */}
         <section className="section section-skills" id="skills">
           <div className="wrap">
             <SectionHead
               no="03"
               label="Skills"
-              title="The stack, layer by layer"
-              caption="The same four layers as the hero teardown, taken apart. The full tool list follows as a spec sheet."
+              title="What I can build with"
+              caption="Nine areas, one workflow: agents write the code, I own the architecture and the verification."
             />
             <Reveal>
-              <StackTeardown />
+              <SkillsInteractive />
             </Reveal>
-            <div className="spec-sheet">
-              <div className="spec-ruler" aria-hidden="true">
-                {Array.from({ length: 41 }).map((_, i) => (
-                  <span key={i} className={i % 5 === 0 ? 'tick major' : 'tick'} />
-                ))}
-              </div>
-              {SKILLS.map((s, i) => (
-                <Reveal key={s.title} delay={Math.min(i, 4) * 0.04}>
-                  <article className="spec-row">
-                    <span className="spec-index">{String(i + 1).padStart(2, '0')}</span>
-                    <h3>{s.title}</h3>
-                    <p className="spec-items">{s.items.join(', ')}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* ---------- experience ---------- */}
-        <section className="section section-experience" id="experience">
+        {/* ---------- about: path, record, findings ---------- */}
+        <section className="section section-about" id="about">
           <div className="wrap">
             <SectionHead
               no="04"
-              label="Experience"
-              title="Production work and the path to it"
-              caption="Record A is the work now running in production. Record B is the self-taught path that produced it."
-              split
+              label="About"
+              title="Self-taught, shipping since 2021"
+              caption="No formal IT background. A free bootcamp, YouTube, then AI agents — a real product at every stage."
             />
-            <div className="exp-grid">
-              <Reveal>
-                <article className="exp-card">
-                  <RegMarks />
-                  <div className="exp-head">
-                    <span className="period">2024 — Present</span>
-                    <span className="panel-stamp">Record A</span>
-                  </div>
-                  <h3>AI-native product builder: BinaHub and independent products</h3>
-                  <p className="exp-intro">
-                    Building and operating complete web and AI products solo, directing AI coding
-                    agents end to end: architecture, implementation, verification, and deployment.
+            <div className="about-grid">
+              <div className="about-left">
+                <Reveal>
+                  <blockquote className="about-quote">
+                    “I learn by shipping. Every stage produced a real product — and everything
+                    that ships gets verified before it reaches users.”
+                  </blockquote>
+                  <p className="about-path">
+                    <strong>2021</strong> free full-stack bootcamp · <strong>2024</strong>{' '}
+                    self-taught Next.js &amp; TypeScript · <strong>2025</strong> AI-assisted
+                    coding · <strong>Now</strong> AI-directed development with human verification.
                   </p>
-                  <ul className="exp-list">
+                </Reveal>
+              </div>
+              <div className="about-right">
+                <Reveal>
+                  <div className="chart-panel chart-panel-slim">
+                    <SlopeChart />
+                  </div>
+                </Reveal>
+                <Reveal delay={0.08}>
+                  <ul className="record-list">
                     <li>
-                      <strong>BinaHub, built from zero, live in production</strong> (binahub.id): a
-                      business diagnosis &amp; development platform with a 186-route API, 107
-                      database migrations, consultant portal, and a 90-day client program.
+                      <strong>BinaHub</strong> — built from zero, live in production: 186-route
+                      API, 107 migrations, consultant portal, 90-day client program.
                     </li>
                     <li>
-                      <strong>WUUS</strong>, a full-stack web studio for Indonesian SMEs: Supabase
-                      backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales
-                      chat with admin, and 60+ automated tests.
+                      <strong>WUUS</strong> — full-stack SME studio: Supabase, inquiry-to-email
+                      pipeline, sales chat, 60+ automated tests.
                     </li>
                     <li>
-                      <strong>MultiChainGM (GannetX)</strong>, iterated for a year: multi-chain GM
-                      tracking, token tooling, and AI-assisted contract builder UI across 18 EVM
-                      chains — frontend and integration layer, live demo available.
+                      <strong>MultiChainGM</strong> — iterated for a year across 18 EVM chains;
+                      frontend and integration layer, live demo.
                     </li>
                     <li>
-                      <strong>tiny-chess-4k</strong>: directed an AI coding agent to build a 4 KB
-                      Python chess engine (PeSTO evaluation, PVS, null-move pruning, LMR) for
-                      make.fun&apos;s $500 USDC bounty, and published the getting-started guide for
-                      agent builders.
+                      <strong>tiny-chess-4k</strong> — a 4 KB Python chess engine built by
+                      directing an AI agent for make.fun&apos;s $500 USDC bounty.
                     </li>
                   </ul>
-                </article>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <article className="exp-card">
-                  <RegMarks />
-                  <div className="exp-head">
-                    <span className="period">2021 — Present</span>
-                    <span className="panel-stamp blue">Record B</span>
-                  </div>
-                  <h3>Self-taught path: bootcamp to AI-directed development</h3>
-                  <p className="exp-intro">
-                    No formal IT background. Started with a free one-month full-stack bootcamp in
-                    2021, taught myself HTML and Next.js from YouTube, then moved through
-                    AI-assisted coding to a full AI-directed workflow — shipping a real product at
-                    every stage.
-                  </p>
-                  <ul className="exp-list">
-                    <li>
-                      <strong>2021:</strong> completed a free one-month full-stack web development
-                      bootcamp; built first static sites with HTML/CSS.
-                    </li>
-                    <li>
-                      <strong>2024–2025:</strong> self-taught Next.js and TypeScript; built full
-                      Web3 dApp frontends with real backends (MongoDB, on-chain indexers,
-                      Socket.io) and iterated one product for a year.
-                    </li>
-                    <li>
-                      <strong>2025–present:</strong> full AI-directed development (Codex and coding
-                      agents) with human verification — tests, CI gates, webhook security, and
-                      release discipline on production systems.
-                    </li>
-                    <li>
-                      Active crypto ecosystem participant since ~2019 (trading, testnets, dApp
-                      usage), which grounds the Web3 integration work in first-hand product
-                      experience.
-                    </li>
-                  </ul>
-                </article>
-              </Reveal>
+                </Reveal>
+                <div className="why-list why-list-slim">
+                  {WHY.map((w, i) => (
+                    <Reveal key={w.title} delay={i * 0.06}>
+                      <article className="why-row">
+                        <div className="why-main">
+                          <h3>{w.title}</h3>
+                          <p>{w.description}</p>
+                        </div>
+                        <span className="verdict">{w.verdict}</span>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        {/* ---------- exhibits: dark block, stacked carousel ---------- */}
-        <section className="section section-dark section-exhibits" id="projects">
-          <div className="wrap">
-            <SectionHead
-              no="05"
-              label="Projects"
-              title="Nine shipped products"
-              caption="BinaHub leads as the flagship. Every card shows the live product itself and links to its demo or code, so each claim on this page can be checked."
-            />
-            <Reveal>
-              <ExhibitCarousel />
-            </Reveal>
           </div>
         </section>
 
@@ -1117,10 +1049,10 @@ const Home: React.FC = () => {
         <section className="section section-process" id="process">
           <div className="wrap">
             <SectionHead
-              no="06"
+              no="05"
               label="Process"
               title="How I work"
-              caption="The same five steps behind BinaHub, WUUS, and every project above."
+              caption="Three steps behind every project above — scoped, verified, operated."
             />
             <ol className="process-list">
               {PROCESS.map((step, i) => (
@@ -1136,77 +1068,6 @@ const Home: React.FC = () => {
                 </Reveal>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* ---------- fig 05: trajectory ---------- */}
-        <section className="section section-trajectory" id="philosophy">
-          <div className="wrap">
-            <SectionHead
-              no="07"
-              label="Trajectory"
-              title="The trajectory, plotted"
-              caption="2021 to now: bootcamp, self-taught Next.js, AI-assisted coding, then AI-directed development with human verification."
-            />
-            <Reveal>
-              <Parallax speed={0.3}>
-              <div className="chart-panel">
-                <RegMarks />
-                <SlopeChart />
-              </div>
-              </Parallax>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="body-copy">
-                My path was{' '}
-                <strong>
-                  bootcamp (2021) → self-taught HTML and Next.js → AI-assisted coding → full
-                  AI-directed development
-                </strong>
-                . I direct AI agents to build, and I verify what they produce — tests, CI gates,
-                security checks — before anything reaches users.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------- why me: the dark interlude ---------- */}
-        <section className="section section-dark" id="why-me">
-          <div className="wrap">
-            <SectionHead
-              no="08"
-              label="Why me"
-              title="Three findings from the record"
-              caption="Each finding ends with the verdict the evidence supports."
-            />
-            <div className="manifesto-grid">
-              <div className="manifesto-sticky">
-                <Reveal>
-                  <blockquote className="dark-quote">
-                    “I learn by shipping. Every stage produced a real product — and everything
-                    that ships gets verified before it reaches users.”
-                  </blockquote>
-                  <p className="manifesto-note">
-                    <span className="sq" aria-hidden="true" />
-                    Three findings, each ending with the verdict the evidence supports.
-                  </p>
-                </Reveal>
-              </div>
-              <div className="why-list">
-                {WHY.map((w, i) => (
-                  <Reveal key={w.title} delay={i * 0.06}>
-                    <article className="why-row">
-                      <span className="why-index">Finding {String(i + 1).padStart(2, '0')}</span>
-                      <div className="why-main">
-                        <h3>{w.title}</h3>
-                        <p>{w.description}</p>
-                      </div>
-                      <span className="verdict">{w.verdict}</span>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1258,6 +1119,7 @@ const Home: React.FC = () => {
         <div className="wrap footer-inner">
           <span>Faisal Alfarizi, AI-Native Product Builder</span>
           <span className="colophon">Jakarta, Indonesia. Shipping since 2021.</span>
+          <CopyEmail />
         </div>
         <Parallax speed={0.45}>
         <div className="footer-wordmark" aria-hidden="true">
