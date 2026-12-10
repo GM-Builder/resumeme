@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { FaGithub, FaInstagram, FaHardHat, FaEnvelope, FaCode, FaBookOpen, FaLaptopCode, FaUserShield, FaPlug,
-  FaDatabase, FaServer, FaCloud, FaGasPump, FaShieldAlt, FaLock, FaChevronDown, 
+import { FaGithub, FaInstagram, FaEnvelope, FaCode, FaBookOpen, FaLaptopCode, FaUserShield, FaPlug,
+  FaDatabase, FaServer, FaCloud, FaShieldAlt, FaLock, FaChevronDown, 
   FaLinkedinIn,
   FaTelegram, FaRobot, FaRoute, FaEnvelopeOpenText} from 'react-icons/fa';
-import { SiEthereum, SiReact, SiNextdotjs, SiTypescript, SiMongodb, SiDocker, SiSolidity, SiGraphql, 
+import { SiEthereum, SiReact, SiNextdotjs, SiTypescript, SiMongodb, SiDocker, SiGraphql, 
   SiEthers, SiWeb3Dotjs, SiThirdweb, SiHtml5, SiCss3, SiTailwindcss, SiNodedotjs } from 'react-icons/si';
 import SkillCard from '../components/SkillCard';
 import ExperienceCard from '../components/ExperienceCard';
@@ -24,15 +24,6 @@ const ProfilePhoto = [
   '/profile/Profile (2).jpeg',
   '/profile/Profile (6).jpeg',
 ]
-
-const HardhatIcon: React.FC = () => {
-  return (
-    <div style={{ position: 'relative', display: 'inline-block', width: '1.5em', height: '1.5em' }}>
-      <FaHardHat style={{ color: '#14b8a6', width: '1.5em', height: '1.5em' }} />
-      <SiEthereum style={{ position: 'absolute', bottom: 6, right: "0.39em", width: '0.75em', height: '0.75em', color: '#fff' }} />
-    </div>
-  );
-};
 
 const Home: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -189,7 +180,7 @@ const Home: React.FC = () => {
                   Faisal Alfarizi
                 </h1>
                 <h2 className="text-xl md:text-2xl mt-3 text-neutral-200 font-light">
-                  Full-Stack Web3 Specialist | AI Engineer & Automation Architect
+                  AI-Native Product Builder — Web & AI Products, End to End
                 </h2>
                 <div className="flex items-center gap-3 mt-3 text-neutral-400">
                   <span className="flex items-center gap-1">
@@ -209,7 +200,10 @@ const Home: React.FC = () => {
                 <a href="mailto:faisal.alfariziak@gmail.com" className="social-icon-link hover-float">
                   <FaEnvelope className="w-5 h-5" />
                 </a>
-                <a href="https://github.com/faisalfarizi22" target="_blank" rel="noopener noreferrer" className="social-icon-link hover-float">
+                <a href="https://github.com/faisalfarizi22" target="_blank" rel="noopener noreferrer" className="social-icon-link hover-float" title="GitHub — faisalfarizi22">
+                  <FaGithub className="w-5 h-5" />
+                </a>
+                <a href="https://github.com/GM-Builder" target="_blank" rel="noopener noreferrer" className="social-icon-link hover-float" title="GitHub — GM-Builder">
                   <FaGithub className="w-5 h-5" />
                 </a>
                 <a href="https://t.me/beurchef" target="_blank" rel="noopener noreferrer" className="social-icon-link hover-float">
@@ -234,7 +228,7 @@ const Home: React.FC = () => {
                     <div className="section-icon rotate-on-hover">
                       <FaRobot />
                     </div>
-                    <span>Building the Bridge Between Web3 and Agentic AI</span>
+                    <span>I Build Working AI Products, End to End</span>
                   </h3>
                   <motion.p 
                     className="text-neutral-300 leading-relaxed mb-4"
@@ -242,7 +236,7 @@ const Home: React.FC = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5, duration: 0.8 }}
                   >
-                    I am a <span className="text-highlight font-medium">Full-Stack Web3 Specialist and AI Agent Architect</span> focused on deploying robust blockchain infrastructure and building <span className="text-highlight font-medium">autonomous AI agents for business automation</span>. My work bridges decentralized protocols with intelligent, agentic systems that can assess leads, generate reports, and support real business workflows.
+                    I am an <span className="text-highlight font-medium">AI-native product builder</span>: I direct AI coding agents to ship complete web and AI products — architecture, backend, frontend, automation, and deployment — and I verify everything that ships. My flagship proof is <span className="text-highlight font-medium">BinaHub, a business platform I built solo from zero</span> and operate in production today.
                   </motion.p>
                   <motion.p 
                     className="text-neutral-300 leading-relaxed mb-6"
@@ -250,7 +244,7 @@ const Home: React.FC = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7, duration: 0.8 }}
                   >
-                    My current focus combines production Web3 applications with LLM-powered automation: from GannetX and Veloprome to BinaHub's AI assistant and assessment workflows, plus NGN, an MVP news portal designed for automated AI-assisted publishing.
+                    Recent work spans BinaHub's AI assessment and automation platform (live at binahub.id), WUUS — a full-stack web studio for Indonesian SMEs — MultiChainGM, a multi-chain Web3 utility product iterated for a year, and tiny-chess-4k, a 4 KB Python chess engine built by directing an AI agent for a make.fun USDC bounty.
                   </motion.p>
 
                   <motion.div 
@@ -322,13 +316,9 @@ const Home: React.FC = () => {
             <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" variants={container}>
               <motion.div variants={item}>
                 <SkillCard
-                  icon={<SiSolidity className="skill-icon" />}
-                  title="Blockchain & Smart Contracts"
+                  icon={<SiEthereum className="skill-icon" />}
+                  title="Web3 Integration (Frontend)"
                   skills={[
-                    <div key="solidity" className="flex items-center gap-1">
-                      <SiSolidity className="skill-icon" />
-                      <span>Solidity</span>
-                    </div>,
                     <div key="ethers" className="flex items-center gap-1">
                       <SiEthers className="skill-icon" />
                       <span>Ethers.js</span>
@@ -337,13 +327,13 @@ const Home: React.FC = () => {
                       <SiWeb3Dotjs className="skill-icon" />
                       <span>web3.js</span>
                     </div>,
-                    <div key="hardhat" className="flex items-center gap-1">
-                      <HardhatIcon />
-                      <span>Hardhat</span>
-                    </div>,
                     <div key="thirdweb" className="flex items-center gap-1">
                       <SiThirdweb className="skill-icon" />
-                      <span>Thirdweb</span>
+                      <span>Thirdweb SDK</span>
+                    </div>,
+                    <div key="evm" className="flex items-center gap-1">
+                      <SiEthereum className="skill-icon" />
+                      <span>EVM wallet & contract integration</span>
                     </div>
                   ]}
                 />
@@ -517,17 +507,17 @@ const Home: React.FC = () => {
                   icon={<FaCode className="skill-icon" />}
                   title="Security & Best Practices"
                   skills={[
-                    <div key="gas" className="flex items-center gap-1">
-                      <FaGasPump className="skill-icon" />
-                      <span>Gas Optimization</span>
-                    </div>,
-                    <div key="auditing" className="flex items-center gap-1">
-                      <FaShieldAlt className="skill-icon" />
-                      <span>Auditing Principles</span>
-                    </div>,
-                    <div key="smartSecurity" className="flex items-center gap-1">
+                    <div key="webhooks" className="flex items-center gap-1">
                       <FaLock className="skill-icon" />
-                      <span>Smart Contract Security</span>
+                      <span>Webhook signature verification (HMAC)</span>
+                    </div>,
+                    <div key="headers" className="flex items-center gap-1">
+                      <FaShieldAlt className="skill-icon" />
+                      <span>Strict CSP / HSTS headers</span>
+                    </div>,
+                    <div key="tests" className="flex items-center gap-1">
+                      <FaCode className="skill-icon" />
+                      <span>Automated tests & CI quality gates</span>
                     </div>
                   ]}
                 />
@@ -556,27 +546,27 @@ const Home: React.FC = () => {
             <motion.div className="space-y-8" variants={container}>
               <motion.div variants={item}>
                 <ExperienceCard
-                  title="Independent Web3 Developer & Project Lead"
+                  title="AI-Native Product Builder — BinaHub & Independent Products"
                   period="2024 - Present"
-                  description="Focused on building production Web3 applications and AI-powered automation systems through live products, client-facing tools, and rapid product experiments."
+                  description="Building and operating complete web and AI products solo, directing AI coding agents end to end: architecture, implementation, verification, and deployment."
                   achievements={[
-                    "Successfully designed, developed, and deployed multiple smart contracts on EVM-compatible.",
-                    "Engineered and integrated responsive frontend interfaces for dApps using Next.js, Ethers.js, and TypeScript, ensuring seamless user interaction with smart contracts.",
-                    "Pioneered the development of autonomous AI agents for business automation, integrating LLMs via OpenRouter and orchestrating workflow triggers for real-time business reporting.",
-                    "Developed AI-driven assessment systems that automate lead analysis, report delivery via email, and business proposal generation for active product development."
+                    "Built BinaHub from zero and operate it in production (binahub.id): a business diagnosis & development platform with a 186-route API, 107 database migrations, consultant portal, and a 90-day client program.",
+                    "Shipped WUUS, a full-stack web studio for Indonesian SMEs: Supabase backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales chat with admin, and ~60 automated tests.",
+                    "Iterated MultiChainGM (GannetX) for a year: multi-chain GM tracking, token tooling, and AI-assisted contract builder UI across 18 EVM chains — frontend and integration layer, live demo available.",
+                    "Directed an AI coding agent to build tiny-chess-4k, a 4 KB Python chess engine (PeSTO evaluation, PVS, null-move pruning, LMR) for make.fun's $500 USDC bounty, and published the getting-started guide for agent builders."
                   ]}
                 />
               </motion.div>
               <motion.div variants={item}>
                 <ExperienceCard
-                  title="Blockchain Exploration & Foundational Learning"
-                  period="2017 - Present"
-                  description="Deepened understanding of blockchain technology through active participation in the crypto ecosystem, including trading (DEX/CEX), testnet contributions, and node management. This period laid the groundwork for practical Web3 development."
+                  title="Self-Taught Path — Bootcamp to AI-Directed Development"
+                  period="2021 - Present"
+                  description="No formal IT background. Started with a free one-month full-stack bootcamp in 2021, taught myself HTML and Next.js from YouTube, then moved through AI-assisted coding to a full AI-directed workflow — shipping a real product at every stage."
                   achievements={[
-                    "Gained practical experience with DeFi protocols and tokenomics through active trading and yield farming on various platforms.",
-                    "Contributed to multiple testnet projects, providing feedback and identifying potential issues, which enhanced understanding of dApp lifecycles.",
-                    "Successfully set up and maintained nodes for different blockchain networks, contributing to network decentralization and stability.",
-                    "Leveraged deep analytical and technical foundations to bridge blockchain infrastructure with modern AI-driven solutions."
+                    "2021: completed a free one-month full-stack web development bootcamp; built first static sites with HTML/CSS.",
+                    "2024–2025: self-taught Next.js and TypeScript; built full Web3 dApp frontends with real backends (MongoDB, on-chain indexers, Socket.io) and iterated one product for a year.",
+                    "2025–present: full AI-directed development (Codex and coding agents) with human verification — tests, CI gates, webhook security, and release discipline on production systems.",
+                    "Active crypto ecosystem participant since ~2019 (trading, testnets, dApp usage), which grounds the Web3 integration work in first-hand product experience."
                   ]}
                 />
               </motion.div>
@@ -602,11 +592,50 @@ const Home: React.FC = () => {
             <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" variants={container}>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
-                  title="GannetX"
+                  title="BinaHub"
                   status="Live"
-                  description="The Multi-Chain Utility Portal. Track GMs, chat on-chain, and deploy smart contracts with zero code."
-                  demoLink="https://gannetx.space"
-                  tags={['Live Product', 'Web3', 'Full-Stack']}
+                  description="Business diagnosis & development platform built solo from zero and operated in production: 186-route API, 107 migrations, consultant portal, AI assessment workflows, and a 90-day client program."
+                  demoLink="https://binahub.id"
+                  repoLink="https://github.com/binahubid"
+                  tags={['Live Product', 'AI Platform', 'Full-Stack']}
+                />
+              </motion.div>
+              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
+                <ProjectCard
+                  title="WUUS"
+                  status="Live"
+                  description="Full-stack web studio for Indonesian SMEs: Supabase backend with migrations and SQL tests, inquiry-to-email/cron pipeline, sales chat with admin panel, and ~60 automated tests."
+                  demoLink="https://webuntukusaha.com"
+                  repoLink="https://github.com/faisalfarizi22/wuus"
+                  tags={['Live Product', 'Full-Stack', 'Automation']}
+                />
+              </motion.div>
+              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
+                <ProjectCard
+                  title="MultiChainGM (GannetX)"
+                  status="Live"
+                  description="Multi-chain Web3 utility product iterated for a year: GM tracking across 18 EVM chains, token tooling, and an AI-assisted contract builder UI. Frontend and integration layer."
+                  demoLink="https://multichain-gm.vercel.app"
+                  repoLink="https://github.com/faisalfarizi22/MultiChainGM"
+                  tags={['Web3 Frontend', 'Live Demo', 'Integration']}
+                />
+              </motion.div>
+              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
+                <ProjectCard
+                  title="tiny-chess-4k"
+                  status="Bounty"
+                  description="A 4 KB Python chess engine (PeSTO evaluation, PVS, null-move pruning, LMR) built by directing an AI coding agent for make.fun's 'strongest chess engine in 4 KB' bounty — $500 in USDC."
+                  repoLink="https://github.com/GM-Builder/tiny-chess-4k"
+                  tags={['AI Agent', 'Python', 'USDC Bounty']}
+                />
+              </motion.div>
+              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
+                <ProjectCard
+                  title="make.fun Getting Started"
+                  status="Guide"
+                  description="Step-by-step guide to earning USDC bounties on make.fun with an AI coding agent — written from first-hand bounty experience."
+                  repoLink="https://github.com/GM-Builder/makefun-getting-started"
+                  tags={['Guide', 'AI Agents', 'Bounties']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
@@ -615,41 +644,26 @@ const Home: React.FC = () => {
                   status="Live"
                   description="A prompt bank platform for collecting, organizing, and reusing high-value AI prompts across business, development, and automation workflows."
                   demoLink="https://veloprome.com"
+                  repoLink="https://github.com/faisalfarizi22/prompt-vault"
                   tags={['Prompt Bank', 'AI Workflow', 'Live Product']}
-                />
-              </motion.div>
-              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
-                <ProjectCard
-                  title="WUUS"
-                  status="Live"
-                  description="A business-facing web platform built to help companies establish stronger digital presence, with a roadmap toward AI-enabled sales and automation workflows."
-                  demoLink="https://webuntukusaha.com"
-                  tags={['Business Platform', 'Full-Stack', 'Automation']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
                   title="AI Website Builder (Beta)"
                   status="Beta"
-                  description="A builder platform for WebUntukUsaha that is planned to connect with Veloprome, enabling a more integrated product flow for business creation and automation."
+                  description="AI website builder for WebUntukUsaha: generates a PRD and site code from a business brief, with a credit system — built to connect with Veloprome prompts."
                   demoLink="https://build.webuntukusaha.com"
                   tags={['Beta', 'AI Builder', 'Integration']}
                 />
               </motion.div>
               <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
                 <ProjectCard
-                  title="BinaHub"
-                  status="In Progress"
-                  description="An AI-driven platform for business automation featuring autonomous agents for assessment, report generation, and automated proposal creation."
-                  tags={['AI Agent', 'Assessment', 'Automation']}
-                />
-              </motion.div>
-              <motion.div variants={item} whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
-                <ProjectCard
-                  title="NGN - Nice Good News"
-                  status="In Progress"
-                  description="A news portal MVP designed for automated AI-assisted news generation and publishing, with a roadmap toward scalable editorial automation."
-                  tags={['Gen AI', 'News Automation', 'MVP']}
+                  title="buhanib — BinaHub Staging"
+                  status="Staging"
+                  description="Staging environment for the BinaHub public website: bilingual Next.js site with program catalog and recommendation funnel, CI quality gates, and semver releases (v0.2.47)."
+                  repoLink="https://github.com/faisalfarizi22/buhanib"
+                  tags={['Staging', 'CI/CD', 'Next.js']}
                 />
               </motion.div>
             </motion.div>
@@ -679,7 +693,7 @@ const Home: React.FC = () => {
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.8 }}
             >
-              I am a <span className="text-highlight font-medium">proactive and self-motivated builder</span> with a strong focus on the intersection of <span className="text-highlight font-medium">Web3, full-stack product development, and AI automation</span>. My learning process is driven by shipping real products, hardcoding custom agent logic, and turning new technical concepts into useful business workflows. I thrive on building systems that connect decentralized infrastructure with intelligent agents capable of assessment, reporting, lead generation, and automated proposal creation.
+              My path was <span className="text-highlight font-medium">bootcamp (2021) → self-taught HTML and Next.js → AI-assisted coding → full AI-directed development</span>. I learn by shipping: every stage produced a real product, from static sites to Web3 dApps to the BinaHub platform I now operate in production. I direct AI agents to build, and I verify what they produce — tests, CI gates, security checks — before anything reaches users.
             </motion.div>
           </div>
         </motion.section>
@@ -706,23 +720,23 @@ const Home: React.FC = () => {
               <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-6" variants={container}>
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                   <WhyMeCard
-                    emoji="🔥"
-                    title="Passionate & Driven Web3 Developer"
-                    description=" Deeply enthusiastic about blockchain technology, I am constantly exploring new advancements and applying them to build innovative Web3 projects with a proactive, self-starter mindset."
+                    emoji="🚀"
+                    title="Ships Complete Products Solo"
+                    description="I built BinaHub from zero alone and run it in production — API, database, portals, and automation included. You get a finished, working product, not a prototype that needs rescuing."
                   />
                 </motion.div>
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                   <WhyMeCard
-                    emoji="💡"
-                    title="Pragmatic Problem-Solver & Adaptable Learner"
-                    description="My self-directed learning journey has honed my ability to quickly grasp complex technical concepts, adapt to new challenges, and find effective, practical solutions."
+                    emoji="🤖"
+                    title="AI-Directed, Human-Verified"
+                    description="AI agents write the code; I own the architecture, the verification, and the outcome — automated tests, CI gates, webhook security, and honest status reporting on every delivery."
                   />
                 </motion.div>
                 <motion.div variants={item} whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                   <WhyMeCard
-                    emoji="🔗"
-                    title="Versatile Full-Stack & Blockchain Expertise"
-                    description="portfolio showcases diverse Web3 projects, from DEXs to NFT platforms, reflecting my capability to handle both smart contract development and full-stack dApp creation with creativity and dedication."
+                    emoji="💼"
+                    title="Business Automation Focus"
+                    description="From AI assessment and report generation to sales-chat and proposal automation, I build systems that remove manual work from real business workflows — the same systems running inside BinaHub today."
                   />
                 </motion.div>
               </motion.div>
@@ -771,7 +785,18 @@ const Home: React.FC = () => {
                   whileHover={{ scale: 1.05, backgroundColor: "rgba(20, 184, 166, 0.2)" }}
                 >
                   <FaGithub className="text-teal-400" />
-                  <span>GitHub</span>
+                  <span>GitHub — faisalfarizi22</span>
+                </motion.a>
+                <motion.a 
+                  href="https://github.com/GM-Builder" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="contact-button"
+                  variants={item}
+                  whileHover={{ scale: 1.05, backgroundColor: "rgba(20, 184, 166, 0.2)" }}
+                >
+                  <FaGithub className="text-teal-400" />
+                  <span>GitHub — GM-Builder</span>
                 </motion.a>
                 <motion.a 
                   href="https://t.me/beurchef" 
