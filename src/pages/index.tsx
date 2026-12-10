@@ -392,6 +392,9 @@ function SlopeChart() {
         />
         {PATH.map((p, i) => (
           <g key={p.year}>
+            {i === PATH.length - 1 && (
+              <circle cx={xs[i]} cy={ys[i]} r={7} className="slope-pulse" aria-hidden="true" />
+            )}
             <motion.circle
               cx={xs[i]}
               cy={ys[i]}
@@ -433,6 +436,80 @@ function SlopeChart() {
   );
 }
 
+/* Exploded stack: four product layers that separate on scroll, like the
+   teardown drawing in the hero. Each layer carries its real instruments. */
+const LAYERS = [
+  {
+    no: 'Layer 01',
+    name: 'Interface',
+    note: 'What users touch',
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    tone: 'blue',
+  },
+  {
+    no: 'Layer 02',
+    name: 'API & Backend',
+    note: 'What connects everything',
+    items: ['Node.js', 'RESTful APIs', 'Authentication', 'API integration', 'GraphQL'],
+    tone: 'ink',
+  },
+  {
+    no: 'Layer 03',
+    name: 'Data',
+    note: 'What remembers',
+    items: ['PostgreSQL', 'Supabase', 'MongoDB', 'Mongoose', 'Subgraph indexing'],
+    tone: 'ink',
+  },
+  {
+    no: 'Layer 04',
+    name: 'AI Core',
+    note: 'What thinks',
+    items: ['Model routing', 'Agentic architecture', 'AI assessment', 'Proposal generation'],
+    tone: 'red',
+  },
+] as const;
+
+function StackTeardown() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <div className="stack-teardown" role="group" aria-label="Exploded view of the product stack: interface, API and backend, data, and AI core layers.">
+      <div className="stack-axis" aria-hidden="true" />
+      {LAYERS.map((layer, i) => (
+        <motion.article
+          key={layer.name}
+          className={`stack-layer ${layer.tone} ${active === i ? 'active' : ''}`}
+          initial={reduce ? false : { y: -i * 26, opacity: 0.85 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.9, delay: i * 0.12, ease: EASE }}
+          onMouseEnter={() => setActive(i)}
+          onMouseLeave={() => setActive(null)}
+          onFocus={() => setActive(i)}
+          onBlur={() => setActive(null)}
+          tabIndex={0}
+          style={{ zIndex: LAYERS.length - i }}
+        >
+          <span className="stack-layer-no">{layer.no}</span>
+          <div className="stack-layer-main">
+            <h3>{layer.name}</h3>
+            <p className="stack-layer-note">{layer.note}</p>
+          </div>
+          <p className="stack-layer-items">
+            {layer.items.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </p>
+        </motion.article>
+      ))}
+      <p className="chart-scale">
+        Exploded view: the same four layers as Fig. 00. Hover or focus a layer to lift it out of
+        the stack. Full instrument list below.
+      </p>
+    </div>
+  );
+}
+
 /* ---------- page ---------- */
 
 const Home: React.FC = () => {
@@ -464,6 +541,7 @@ const Home: React.FC = () => {
           </a>
           <nav className="topnav" aria-label="Sections">
             <a href="#evidence" onClick={(e) => { e.preventDefault(); go('evidence'); }}>Evidence</a>
+            <a href="#builder" onClick={(e) => { e.preventDefault(); go('builder'); }}>Builder</a>
             <a href="#skills" onClick={(e) => { e.preventDefault(); go('skills'); }}>Instruments</a>
             <a href="#experience" onClick={(e) => { e.preventDefault(); go('experience'); }}>Experience</a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); go('projects'); }}>Exhibits</a>
@@ -561,35 +639,40 @@ const Home: React.FC = () => {
             </div>
 
             <Reveal delay={0.2} className="hero-panel-wrap">
-              <aside className="evidence-panel" aria-label="The record at a glance">
+              <figure className="teardown-figure">
                 <RegMarks />
-                <div className="panel-head">
-                  <span>Fig. 00 — The record at a glance</span>
-                  <span className="panel-stamp">Verified</span>
+                <div className="teardown-frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/art/hero-teardown.webp"
+                    alt="Exploded teardown drawing of a product stack: interface layer, API layer, database cylinder, and AI chip, drawn in ink with red and blue pencil on dotted paper."
+                    className="teardown-img"
+                    loading="eager"
+                  />
+                  <span className="teardown-tag tag-ui" aria-hidden="true">01 · Interface</span>
+                  <span className="teardown-tag tag-api" aria-hidden="true">02 · API</span>
+                  <span className="teardown-tag tag-data" aria-hidden="true">03 · Data</span>
+                  <span className="teardown-tag tag-ai" aria-hidden="true">04 · AI core</span>
                 </div>
-                <dl className="record-list">
+                <figcaption className="teardown-caption">
+                  <span>Fig. 00 — Every product, taken apart</span>
+                  <span className="panel-stamp">Verified</span>
+                </figcaption>
+                <dl className="record-list record-compact">
                   <div>
                     <dt>Flagship</dt>
                     <dd>BinaHub — live in production</dd>
                   </div>
                   <div>
-                    <dt>Measured output</dt>
+                    <dt>Measured</dt>
                     <dd>186 routes · 107 migrations · 60+ tests</dd>
-                  </div>
-                  <div>
-                    <dt>Trajectory</dt>
-                    <dd>2021 bootcamp → AI-directed, human-verified</dd>
                   </div>
                   <div>
                     <dt>Exhibits</dt>
                     <dd>8 shipped products, demos clickable</dd>
                   </div>
                 </dl>
-                <p className="panel-foot">
-                  Reading guide: blue marks human notes, red marks records. Nothing on this page is
-                  decoration — every mark is a fact you can check.
-                </p>
-              </aside>
+              </figure>
             </Reveal>
           </div>
         </section>
@@ -603,7 +686,7 @@ const Home: React.FC = () => {
               caption="Four numbers from systems in production today. One shared axis, true values, notes pinned where the record turns."
             />
             <Reveal>
-              <div className="chart-panel">
+              <div className="chart-panel chart-panel-contour">
                 <RegMarks />
                 <StatChart />
               </div>
@@ -622,14 +705,86 @@ const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* ---------- fig 02: instruments ---------- */}
-        <section className="section" id="skills">
+        {/* ---------- fig 02: the builder, in cutaway ---------- */}
+        <section className="section section-builder" id="builder">
           <div className="wrap">
             <FigHead
               fig="Fig. 02"
-              title="The instruments behind the products."
-              caption="Chosen for shipping. Verified in production. Read like a spec sheet: every row is in use, nothing is listed for show."
+              title="The builder, in cutaway."
+              caption="One studio, three floors: the bench where products are built, the systems that keep them running, and the observatory that decides what to build next."
             />
+            <div className="builder-grid">
+              <Reveal className="builder-figure-wrap">
+                <figure className="cutaway-figure">
+                  <RegMarks />
+                  <div className="cutaway-frame">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/art/cutaway-builder.webp"
+                      alt="Line-art cutaway of a three-storey studio: a workshop bench on the ground floor, server racks on the middle floor, and a telescope observatory under a dome on top."
+                      className="cutaway-img"
+                      loading="lazy"
+                    />
+                    <span className="floor-tag floor-top" aria-hidden="true">03 · Vision</span>
+                    <span className="floor-tag floor-mid" aria-hidden="true">02 · Systems</span>
+                    <span className="floor-tag floor-ground" aria-hidden="true">01 · Build</span>
+                  </div>
+                  <figcaption className="teardown-caption">
+                    <span>Section A–A′ — the studio, cut open</span>
+                    <span className="panel-stamp blue">Cutaway</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <div className="builder-floors">
+                <Reveal delay={0.05}>
+                  <article className="floor-card">
+                    <span className="floor-no">Floor 01 — Ground</span>
+                    <h3>The bench: build</h3>
+                    <p>
+                      Where products are made. I direct AI coding agents at the bench — Next.js,
+                      TypeScript, and full-stack implementation — and ship a real product at every
+                      stage, from the first static sites in 2021 to production platforms today.
+                    </p>
+                  </article>
+                </Reveal>
+                <Reveal delay={0.12}>
+                  <article className="floor-card">
+                    <span className="floor-no">Floor 02 — Middle</span>
+                    <h3>The racks: systems</h3>
+                    <p>
+                      Where products stay alive. APIs, databases, migrations, automation pipelines,
+                      and the verification layer — 60+ automated tests, CI gates, and webhook
+                      security — that keeps BinaHub and WUUS running in production.
+                    </p>
+                  </article>
+                </Reveal>
+                <Reveal delay={0.19}>
+                  <article className="floor-card">
+                    <span className="floor-no">Floor 03 — Observatory</span>
+                    <h3>The dome: vision</h3>
+                    <p>
+                      Where the next product is chosen. Five years of shipping taught me to read
+                      the market like a chart: business diagnosis, AI assessment, and outcome-first
+                      scoping — so what gets built is what the business actually needs.
+                    </p>
+                  </article>
+                </Reveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- fig 03: instruments ---------- */}
+        <section className="section" id="skills">
+          <div className="wrap">
+            <FigHead
+              fig="Fig. 03"
+              title="The instruments behind the products."
+              caption="Chosen for shipping. Verified in production. First the exploded stack — then the full spec sheet, row by row."
+            />
+            <Reveal>
+              <StackTeardown />
+            </Reveal>
             <div className="spec-sheet">
               <div className="spec-ruler" aria-hidden="true">
                 {Array.from({ length: 41 }).map((_, i) => (
@@ -657,7 +812,7 @@ const Home: React.FC = () => {
         <section className="section" id="experience">
           <div className="wrap">
             <FigHead
-              fig="Fig. 03"
+              fig="Fig. 04"
               title="Real products at every stage."
               caption="Two records, held side by side: the production work, and the self-taught path that produced it."
             />
@@ -744,7 +899,7 @@ const Home: React.FC = () => {
         <section className="section" id="projects">
           <div className="wrap">
             <FigHead
-              fig="Fig. 04"
+              fig="Fig. 05"
               title="Exhibits 01–08: eight shipped products."
               caption="Each exhibit is catalogued like evidence: number, status stamp, and the links that let you verify it yourself. Every demo below is live."
             />
@@ -752,7 +907,23 @@ const Home: React.FC = () => {
               {PROJECTS.map((p, i) => (
                 <Reveal key={p.title} delay={(i % 2) * 0.08}>
                   <article className="exhibit">
-                    <RegMarks />
+                    <div className={`exhibit-visual visual-${i % 4}`} aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          i % 4 === 0
+                            ? '/art/texture-contour.webp'
+                            : i % 4 === 1
+                              ? '/art/hero-teardown.webp'
+                              : i % 4 === 2
+                                ? '/art/texture-blueprint.webp'
+                                : '/art/cutaway-builder.webp'
+                        }
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span className="exhibit-visual-no">{String(i + 1).padStart(2, '0')}</span>
+                    </div>
                     <div className="exhibit-strip">
                       <span className="exhibit-no">Exhibit {String(i + 1).padStart(2, '0')}</span>
                       <span className={`exhibit-stamp ${p.record ? 'record' : ''}`}>{p.status}</span>
@@ -787,7 +958,7 @@ const Home: React.FC = () => {
         <section className="section" id="philosophy">
           <div className="wrap">
             <FigHead
-              fig="Fig. 05"
+              fig="Fig. 06"
               title="The trajectory, plotted."
               caption="“I learn by shipping: every stage produced a real product, from static sites to Web3 dApps to the platform I now operate in production.”"
             />
@@ -811,14 +982,20 @@ const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* ---------- why me ---------- */}
-        <section className="section" id="why-me">
+        {/* ---------- why me: the dark interlude ---------- */}
+        <section className="section section-dark" id="why-me">
           <div className="wrap">
             <FigHead
-              fig="Fig. 06"
+              fig="Fig. 07"
               title="What I bring to your project."
               caption="Three findings, each with its verdict stamped after the evidence — not before it."
             />
+            <Reveal>
+              <blockquote className="dark-quote">
+                “I learn by shipping. Every stage produced a real product — and everything that
+                ships gets verified before it reaches users.”
+              </blockquote>
+            </Reveal>
             <div className="why-grid">
               {WHY.map((w, i) => (
                 <Reveal key={w.title} delay={i * 0.08}>
@@ -838,10 +1015,10 @@ const Home: React.FC = () => {
         <section className="section" id="contact">
           <div className="wrap">
             <Reveal>
-              <div className="contact-panel">
+              <div className="contact-panel contact-panel-blueprint">
                 <RegMarks />
                 <div className="panel-head">
-                  <span>Fig. 07 — Correspondence</span>
+                  <span>Fig. 08 — Correspondence</span>
                   <span className="panel-stamp">Open</span>
                 </div>
                 <h2 className="contact-title">Let&apos;s build your product together.</h2>
