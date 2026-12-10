@@ -91,8 +91,8 @@ export default function TeardownScene() {
     }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(4.1, 2.5, 6.0);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(3.7, 2.25, 5.5);
     camera.lookAt(0, 0, 0);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -229,7 +229,7 @@ export default function TeardownScene() {
     axis.computeLineDistances();
     group.add(axis);
 
-    group.scale.setScalar(0.92);
+    group.scale.setScalar(1.0);
     const baseY = [1.02, 0.4, -0.34, -1.02];
     const spread = [1, 0.34, -0.34, -1];
 
