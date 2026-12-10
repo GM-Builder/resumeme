@@ -1075,22 +1075,50 @@ const Home: React.FC = () => {
       <main id="home">
         {/* ---------- hero (v16) ---------- */}
         <section className="hero hero-dark hero-v16">
-          <svg className="hero-arc" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg className="hero-arc" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <linearGradient id="arcAmber" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#f2b879" stopOpacity="0" />
-                <stop offset="55%" stopColor="#f2b879" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#e88a5a" stopOpacity="0.9" />
+              <linearGradient id="limbSky" x1="0.55" y1="0" x2="1" y2="0.55">
+                <stop offset="0%" stopColor="#3a2c26" stopOpacity="0" />
+                <stop offset="55%" stopColor="#6b4a38" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="#a87a5c" stopOpacity="0.55" />
               </linearGradient>
-              <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#16203a" />
-                <stop offset="100%" stopColor="#0a0f1e" />
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#f6c391" stopOpacity="0" />
+                <stop offset="34%" stopColor="#f6c391" stopOpacity="0.25" />
+                <stop offset="52%" stopColor="#ffd9ae" stopOpacity="0.95" />
+                <stop offset="68%" stopColor="#f2b879" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#f2b879" stopOpacity="0" />
               </linearGradient>
+              <linearGradient id="surfaceGrad" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0%" stopColor="#141d33" />
+                <stop offset="38%" stopColor="#0d1425" />
+                <stop offset="100%" stopColor="#05080f" />
+              </linearGradient>
+              <radialGradient id="vignette" cx="0.42" cy="0.42" r="0.95">
+                <stop offset="55%" stopColor="#000000" stopOpacity="0" />
+                <stop offset="100%" stopColor="#000000" stopOpacity="0.42" />
+              </radialGradient>
+              <filter id="blurRim" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.2" />
+              </filter>
+              <filter id="blurHalo" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="26" />
+              </filter>
+              <filter id="blurWide" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="52" />
+              </filter>
             </defs>
-            <ellipse cx="1620" cy="-240" rx="820" ry="540" fill="none" stroke="url(#arcAmber)" strokeWidth="46" opacity="0.22" />
-            <ellipse cx="1620" cy="-240" rx="790" ry="515" fill="none" stroke="url(#arcAmber)" strokeWidth="2" />
-            <path d="M-40 700 C 320 560, 620 660, 920 590 C 1160 535, 1330 560, 1480 520 L1480 800 L-40 800 Z" fill="url(#waveFill)" opacity="0.85" />
-            <path d="M-40 700 C 320 560, 620 660, 920 590 C 1160 535, 1330 560, 1480 520" fill="none" stroke="rgba(242,184,121,0.28)" strokeWidth="1.5" />
+            {/* warm atmosphere above the planet limb, top right */}
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238 L1470 -40 Z" fill="url(#limbSky)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#e8a06c" strokeWidth="90" opacity="0.2" filter="url(#blurWide)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#f2b98a" strokeWidth="26" opacity="0.36" filter="url(#blurHalo)" />
+            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#ffdcae" strokeWidth="3.2" opacity="0.9" filter="url(#blurRim)" />
+            {/* dark curved surface along the bottom */}
+            <ellipse cx="800" cy="692" rx="480" ry="92" fill="#e8a06c" opacity="0.1" filter="url(#blurWide)" />
+            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518 L1470 930 L-30 930 Z" fill="url(#surfaceGrad)" />
+            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518" fill="none" stroke="url(#rimGrad)" strokeWidth="24" opacity="0.4" filter="url(#blurHalo)" />
+            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518" fill="none" stroke="url(#rimGrad)" strokeWidth="2.6" opacity="0.95" filter="url(#blurRim)" />
+            <rect x="0" y="0" width="1440" height="900" fill="url(#vignette)" />
           </svg>
           <div className="wrap hero-grid">
             <div className="hero-copy">

@@ -50,26 +50,32 @@ export default function HeroDashboard() {
                 <span className="dash-live-dot" />
                 <span>Production</span>
               </div>
-              <svg className="dash-chart" viewBox="0 0 320 110" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#34d399" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <g className="dash-grid">
-                  <line x1="0" y1="28" x2="320" y2="28" />
-                  <line x1="0" y1="56" x2="320" y2="56" />
-                  <line x1="0" y1="84" x2="320" y2="84" />
-                </g>
-                <path className="dash-area" fill="url(#dashFill)"
-                  d="M0 96 C 40 92, 60 78, 92 80 C 124 82, 140 64, 172 66 C 204 68, 216 48, 248 40 C 276 33, 298 22, 320 12 L320 110 L0 110 Z" />
-                <path className="dash-line" fill="none"
-                  d="M0 96 C 40 92, 60 78, 92 80 C 124 82, 140 64, 172 66 C 204 68, 216 48, 248 40 C 276 33, 298 22, 320 12" />
-              </svg>
-              <div className="dash-uptime">
-                <span>Uptime</span>
-                <strong>99.9%</strong>
+              <div className="dash-chart-row">
+                <svg className="dash-chart" viewBox="0 0 300 122" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#34d399" stopOpacity="0.3" />
+                      <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <g className="dash-grid">
+                    <line x1="0" y1="30" x2="300" y2="30" />
+                    <line x1="0" y1="61" x2="300" y2="61" />
+                    <line x1="0" y1="92" x2="300" y2="92" />
+                    <line x1="60" y1="0" x2="60" y2="122" />
+                    <line x1="120" y1="0" x2="120" y2="122" />
+                    <line x1="180" y1="0" x2="180" y2="122" />
+                    <line x1="240" y1="0" x2="240" y2="122" />
+                  </g>
+                  <path className="dash-area" fill="url(#dashFill)"
+                    d="M2 104 C 28 100, 46 84, 72 86 C 98 88, 110 68, 136 70 C 162 72, 176 52, 204 46 C 230 40, 262 30, 298 20 L298 122 L2 122 Z" />
+                  <path className="dash-line" fill="none"
+                    d="M2 104 C 28 100, 46 84, 72 86 C 98 88, 110 68, 136 70 C 162 72, 176 52, 204 46 C 230 40, 262 30, 298 20" />
+                </svg>
+                <div className="dash-uptime">
+                  <span>Uptime</span>
+                  <strong>99.9%</strong>
+                </div>
               </div>
             </div>
             <div className="dash-cards">
