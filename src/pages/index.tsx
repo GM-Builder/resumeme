@@ -11,13 +11,16 @@ import {
 import { FaArrowUp, FaEnvelope, FaGithub, FaTelegram } from 'react-icons/fa6';
 import dynamic from 'next/dynamic';
 
+/* REMOVED v16: hero teardown scene replaced by the coded glass dashboard
+   (HeroDashboard). Component file kept for restore.
 const TeardownScene = dynamic(() => import('../components/TeardownScene'), {
   ssr: false,
   loading: () => (
-    // eslint-disable-next-line @next/next/no-img-element
     <img src="/art/flagship-hero.webp" alt="" className="teardown-img" loading="eager" />
   ),
 });
+*/
+import HeroDashboard from '../components/HeroDashboard';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -1070,38 +1073,42 @@ const Home: React.FC = () => {
       </header>
 
       <main id="home">
-        {/* ---------- hero ---------- */}
-        <section className="hero hero-dark">
-          <div className="hero-glow hero-glow-blue" aria-hidden="true" />
-          <div className="hero-glow hero-glow-red" aria-hidden="true" />
-          <Parallax speed={0.35} className="hero-bg-parallax">
-          <svg className="contours" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <g fill="none">
-              <path d="M-40 520 C 220 430, 380 560, 640 470 S 1060 380, 1260 450" />
-              <path d="M-40 470 C 240 390, 400 510, 660 425 S 1080 340, 1260 405" />
-              <path d="M-40 420 C 260 350, 430 460, 680 380 S 1100 300, 1260 360" />
-              <path d="M-40 370 C 280 310, 460 415, 700 340 S 1120 265, 1260 320" />
-              <path d="M-40 320 C 300 270, 490 370, 720 300 S 1140 230, 1260 280" />
-              <path d="M-40 270 C 320 235, 520 325, 740 265 S 1160 200, 1260 240" />
-              <path d="M-40 220 C 340 200, 550 285, 760 230 S 1180 170, 1260 205" />
-              <path d="M-40 170 C 360 165, 580 245, 780 200 S 1200 140, 1260 170" />
-            </g>
+        {/* ---------- hero (v16) ---------- */}
+        <section className="hero hero-dark hero-v16">
+          <svg className="hero-arc" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="arcAmber" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#f2b879" stopOpacity="0" />
+                <stop offset="55%" stopColor="#f2b879" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#e88a5a" stopOpacity="0.9" />
+              </linearGradient>
+              <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#16203a" />
+                <stop offset="100%" stopColor="#0a0f1e" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="1620" cy="-240" rx="820" ry="540" fill="none" stroke="url(#arcAmber)" strokeWidth="46" opacity="0.22" />
+            <ellipse cx="1620" cy="-240" rx="790" ry="515" fill="none" stroke="url(#arcAmber)" strokeWidth="2" />
+            <path d="M-40 700 C 320 560, 620 660, 920 590 C 1160 535, 1330 560, 1480 520 L1480 800 L-40 800 Z" fill="url(#waveFill)" opacity="0.85" />
+            <path d="M-40 700 C 320 560, 620 660, 920 590 C 1160 535, 1330 560, 1480 520" fill="none" stroke="rgba(242,184,121,0.28)" strokeWidth="1.5" />
           </svg>
-          </Parallax>
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <Reveal>
-                <p className="hero-kicker">
-                  {/* REMOVED v15: red square bullet removed from the hero tag. */}
-                  AI-Native Product Builder, Jakarta, Indonesia
+                <p className="hero-badge">
+                  <span className="hero-badge-dot" aria-hidden="true" />
+                  AI-Native Product Builder
+                  <span className="hero-badge-sep" aria-hidden="true" />
+                  <span className="hero-badge-loc">Jakarta, Indonesia</span>
                 </p>
               </Reveal>
               <Reveal delay={0.08}>
                 <h1 className="hero-title">
-                  <span className="hero-line">I build <em className="accent-serif">working</em></span>
+                  <span className="hero-line">I design, build, and</span>
                   <span className="hero-line">
-                    <span className="hero-underline">
-                      AI products
+                    ship{' '}
+                    <span className="hero-underline hero-underline-serif">
+                      <em className="accent-serif">real products.</em>
                       <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
                         <motion.path
                           d="M4 9 C 90 3, 210 4, 316 7"
@@ -1113,23 +1120,35 @@ const Home: React.FC = () => {
                         />
                       </svg>
                     </span>
-                    .
-                  </span>
-                  <span className="hero-line">
-                    Solo. <span className="accent-phrase">AI-directed.</span>
                   </span>
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="hero-sub">
-                  A full business platform in production: a 186-route API, 107 migrations, and a
-                  90-day client program, built by directing AI agents and verifying every release.
+                  Solo product builder with an AI-native workflow, turning ideas into
+                  production-ready systems: from product, code, to release.
                 </p>
               </Reveal>
-              <Reveal delay={0.24}>
+              <Reveal delay={0.22}>
+                <dl className="hero-stats">
+                  <div>
+                    <dt>186+</dt>
+                    <dd>API routes</dd>
+                  </div>
+                  <div>
+                    <dt>107+</dt>
+                    <dd>Migrations</dd>
+                  </div>
+                  <div>
+                    <dt>90-day</dt>
+                    <dd>Client program</dd>
+                  </div>
+                </dl>
+              </Reveal>
+              <Reveal delay={0.3}>
                 <div className="hero-actions">
                   <button type="button" className="btn btn-ink" onClick={() => go('projects')}>
-                    See the projects
+                    See the projects <span className="btn-arrow" aria-hidden="true">→</span>
                   </button>
                   <button type="button" className="btn btn-paper" onClick={() => go('contact')}>
                     Get in touch
@@ -1139,14 +1158,8 @@ const Home: React.FC = () => {
             </div>
 
             <Reveal delay={0.2} className="hero-panel-wrap">
-              <Parallax speed={0.75}>
-              <div className="hero-teardown">
-                <div className="teardown-stage">
-                  <LazyMount className="teardown-lazy">
-                    <TeardownScene />
-                  </LazyMount>
-                </div>
-              </div>
+              <Parallax speed={0.6}>
+                <HeroDashboard />
               </Parallax>
             </Reveal>
           </div>
