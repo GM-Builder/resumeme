@@ -786,9 +786,9 @@ const Home: React.FC = () => {
 
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a className="wordmark" href="#home" onClick={(e) => { e.preventDefault(); go('home'); }}>
-            Faisal Alfarizi
-            <span className="wordmark-sub">Portfolio record, 2027 edition</span>
+          <a className="wordmark" href="#home" aria-label="Faisal Alfarizi — home" onClick={(e) => { e.preventDefault(); go('home'); }}>
+            <span className="logo-fa">FA</span>
+            <span className="logo-sq" aria-hidden="true" />
           </a>
           <nav className="topnav" aria-label="Sections">
             <a href="#evidence" onClick={(e) => { e.preventDefault(); go('evidence'); }}>Evidence</a>
@@ -852,10 +852,8 @@ const Home: React.FC = () => {
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="hero-sub">
-                  BinaHub is a business diagnosis platform running in production: a 186-route
-                  API, 107 database migrations, a consultant portal, and a 90-day client
-                  program. I direct AI coding agents to build, and I verify everything before
-                  it reaches users.
+                  BinaHub runs in production — a 186-route API, 107 migrations, and a 90-day
+                  client program, built by directing AI agents and verifying every release.
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
@@ -868,12 +866,6 @@ const Home: React.FC = () => {
                   </button>
                 </div>
               </Reveal>
-              <Reveal delay={0.32}>
-                <p className="hero-meta">
-                  <span className="status-dot" aria-hidden="true" />
-                  Remote, open for contract and freelance work. Contact details at the end of this page.
-                </p>
-              </Reveal>
             </div>
 
             <Reveal delay={0.2} className="hero-panel-wrap">
@@ -883,25 +875,7 @@ const Home: React.FC = () => {
                   <LazyMount className="teardown-lazy">
                     <TeardownScene />
                   </LazyMount>
-                  <span className="teardown-tag tag-ui" aria-hidden="true">01 — Interface</span>
-                  <span className="teardown-tag tag-api" aria-hidden="true">02 — API</span>
-                  <span className="teardown-tag tag-data" aria-hidden="true">03 — Data</span>
-                  <span className="teardown-tag tag-ai" aria-hidden="true">04 — AI core</span>
                 </div>
-                <p className="teardown-caption">
-                  <span>Every product, taken apart</span>
-                  <span className="caption-hint">Drag to rotate, scroll to separate</span>
-                </p>
-                <dl className="record-list record-compact">
-                  <div>
-                    <dt>Flagship</dt>
-                    <dd>BinaHub, live in production</dd>
-                  </div>
-                  <div>
-                    <dt>Projects</dt>
-                    <dd>8 shipped products, each with a live demo or code link</dd>
-                  </div>
-                </dl>
               </div>
               </Parallax>
             </Reveal>
