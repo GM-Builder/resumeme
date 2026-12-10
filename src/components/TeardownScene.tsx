@@ -92,8 +92,8 @@ export default function TeardownScene() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(4.9, 3.5, 7.3);
-    camera.lookAt(0, 0.2, 0);
+    camera.position.set(4.1, 2.5, 6.0);
+    camera.lookAt(0, 0, 0);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -104,15 +104,18 @@ export default function TeardownScene() {
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.touchAction = 'pan-y';
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.add(new THREE.AmbientLight(0xbcd2f5, 0.38));
+    const key = new THREE.DirectionalLight(0xffffff, 1.35);
     key.position.set(5, 8, 4);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x7cc4ff, 0.9);
+    const rim = new THREE.DirectionalLight(0x7cc4ff, 1.25);
     rim.position.set(-6, 3, -5);
     scene.add(rim);
+    const rimWarm = new THREE.DirectionalLight(0xff7a5c, 0.55);
+    rimWarm.position.set(-4, -2, 5);
+    scene.add(rimWarm);
     const glow = new THREE.PointLight(0x35b6e8, 12, 9);
-    glow.position.set(0, 0.2, 0);
+    glow.position.set(0, 0, 0);
     scene.add(glow);
 
     const group = new THREE.Group();
@@ -130,12 +133,12 @@ export default function TeardownScene() {
     // 01 · Interface — frosted glass panel with UI shapes
     mk((g) => {
       const glass = new THREE.MeshPhysicalMaterial({
-        color: 0xf4fbff, transparent: true, opacity: 0.32, roughness: 0.12,
+        color: 0x8fb8dd, transparent: true, opacity: 0.3, roughness: 0.12,
         metalness: 0, clearcoat: 1, clearcoatRoughness: 0.15,
       });
       g.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 2.4), glass));
-      const uiMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
-      const accMat = new THREE.MeshStandardMaterial({ color: 0x2f7fd0, roughness: 0.4, emissive: 0x123a5e });
+      const uiMat = new THREE.MeshStandardMaterial({ color: 0x3d4a5e, roughness: 0.35, emissive: 0x101c2c });
+      const accMat = new THREE.MeshStandardMaterial({ color: 0x3f8fe0, roughness: 0.35, emissive: 0x1a4a78 });
       const bar = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.06, 0.28), uiMat);
       bar.position.set(-0.1, 0.09, -0.85); g.add(bar);
       [[-0.85, 0.15], [0.85, 0.15]].forEach(([x, z], i) => {
@@ -169,7 +172,7 @@ export default function TeardownScene() {
     let points: THREE.Points | null = null;
     mk((g) => {
       const glass = new THREE.MeshPhysicalMaterial({
-        color: 0xdff4ff, transparent: true, opacity: 0.22, roughness: 0.08,
+        color: 0x7fb4d8, transparent: true, opacity: 0.2, roughness: 0.08,
         metalness: 0, clearcoat: 1, side: THREE.DoubleSide,
       });
       const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 1.05, 40, 1, true), glass);
@@ -192,7 +195,7 @@ export default function TeardownScene() {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       points = new THREE.Points(geo, new THREE.PointsMaterial({
-        color: 0x54c8f0, size: 0.045, transparent: true, opacity: 0.9,
+        color: 0x7fd8ff, size: 0.05, transparent: true, opacity: 0.95,
         blending: THREE.AdditiveBlending, depthWrite: false,
       }));
       g.add(points);
@@ -220,13 +223,14 @@ export default function TeardownScene() {
 
     // dashed axis through the stack
     const axisGeo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, -2.4, 0), new THREE.Vector3(0, 2.4, 0),
+      new THREE.Vector3(0, -1.75, 0), new THREE.Vector3(0, 1.75, 0),
     ]);
-    const axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: 0x8a7a5c, dashSize: 0.14, gapSize: 0.1, transparent: true, opacity: 0.6 }));
+    const axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: 0x7d8aa0, dashSize: 0.14, gapSize: 0.1, transparent: true, opacity: 0.55 }));
     axis.computeLineDistances();
     group.add(axis);
 
-    const baseY = [1.55, 0.62, -0.55, -1.7];
+    group.scale.setScalar(0.92);
+    const baseY = [1.02, 0.4, -0.34, -1.02];
     const spread = [1, 0.34, -0.34, -1];
 
     let targetRotY = -0.5;
@@ -259,7 +263,7 @@ export default function TeardownScene() {
       const r = mount.getBoundingClientRect();
       const vh = window.innerHeight;
       const p = THREE.MathUtils.clamp((vh - r.top) / (vh * 0.9), 0, 1);
-      targetExplode = 0.25 + p * 0.95;
+      targetExplode = 0.2 + p * 0.8;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -299,7 +303,7 @@ export default function TeardownScene() {
       group.rotation.x = 0.06;
       layers.forEach((g, i) => {
         const breathe = reduced ? 0 : Math.sin(t * 0.9 + i * 1.3) * 0.035;
-        g.position.y = baseY[i] + spread[i] * explode * 0.85 + breathe;
+        g.position.y = baseY[i] + spread[i] * explode * 0.5 + breathe;
       });
       if (points && !reduced) points.rotation.y = t * 0.7;
       glow.intensity = 10;
