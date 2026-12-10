@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 /**
  * Interactive exploded-teardown scene (Three.js).
- * Four product layers — glass interface, circuit board, data core, AI chip —
+ * Four product layers: glass interface, circuit board, data core, and AI chip.
  * separate and merge with scroll progress; drag to rotate, pointer parallax.
  * Falls back to the flagship render image when WebGL is unavailable.
  */
@@ -130,7 +130,7 @@ export default function TeardownScene() {
       return g;
     };
 
-    // 01 · Interface — frosted glass panel with UI shapes
+    // 01 · Interface: frosted glass panel with UI shapes
     mk((g) => {
       const glass = new THREE.MeshPhysicalMaterial({
         color: 0x8fb8dd, transparent: true, opacity: 0.3, roughness: 0.12,
@@ -149,7 +149,7 @@ export default function TeardownScene() {
       dot.position.set(-1.35, 0.09, -0.85); g.add(dot);
     });
 
-    // 02 · API — circuit board
+    // 02 · API: circuit board
     mk((g) => {
       const tex = circuitTexture();
       const mats = [
@@ -168,7 +168,7 @@ export default function TeardownScene() {
       });
     });
 
-    // 03 · Data — glass cylinder with swirling points
+    // 03 · Data: glass cylinder with swirling points
     let points: THREE.Points | null = null;
     mk((g) => {
       const glass = new THREE.MeshPhysicalMaterial({
@@ -201,7 +201,7 @@ export default function TeardownScene() {
       g.add(points);
     });
 
-    // 04 · AI core — gold chip
+    // 04 · AI core: gold chip
     mk((g) => {
       const tex = chipTexture();
       const side = new THREE.MeshStandardMaterial({ color: 0xc79a52, metalness: 0.45, roughness: 0.42 });
