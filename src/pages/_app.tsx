@@ -1,16 +1,24 @@
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
 import Layout from '../components/layout';
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
 
-const mono = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-mono',
@@ -19,7 +27,7 @@ const mono = JetBrains_Mono({
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <div className={`font-scope ${inter.variable} ${mono.variable}`}>
+    <div className={`font-scope ${newsreader.variable} ${inter.variable} ${mono.variable}`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
