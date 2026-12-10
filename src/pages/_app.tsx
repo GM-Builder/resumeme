@@ -1,39 +1,36 @@
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
-import { AnimatePresence } from 'framer-motion';
-import { useRouter } from 'next/router';
+import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import Layout from '../components/layout';
-import { useEffect } from 'react';
 
-// Import syntax highlighting library
-import 'prismjs';
-import 'prismjs/components/prism-javascript';
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-jsx';
-import 'prismjs/components/prism-tsx';
-import 'prismjs/components/prism-solidity';
-import 'prismjs/themes/prism-tomorrow.css';
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-sora',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jbMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  variable: '--font-jbmono',
+  display: 'swap',
+});
 
 function MyApp({ Component, pageProps }: AppProps) {
-  const router = useRouter();
-
-  // Apply syntax highlighting when content changes
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // Load Prism.js if it exists
-      const Prism = (window as any).Prism;
-      if (Prism) {
-        Prism.highlightAll();
-      }
-    }
-  }, [router.asPath]);
-
   return (
-    <AnimatePresence mode="wait">
+    <div className={`font-scope ${sora.variable} ${inter.variable} ${jbMono.variable}`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
-    </AnimatePresence>
+    </div>
   );
 }
 
