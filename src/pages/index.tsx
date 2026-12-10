@@ -6,6 +6,7 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
 } from 'framer-motion';
 import { FaArrowUp, FaEnvelope, FaGithub, FaTelegram } from 'react-icons/fa6';
 import dynamic from 'next/dynamic';
@@ -36,13 +37,90 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 12 }}
+      initial={reduce ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
+      viewport={{ once: true, amount: 0.2, margin: '0px 0px -40px 0px' }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
     >
       {children}
     </motion.div>
+  );
+}
+
+/* Multi-layer parallax: the wrapped layer drifts at its own speed while it
+   crosses the viewport. Speed ~0.3 = background, ~1 = foreground. */
+function Parallax({
+  children,
+  speed = 0.5,
+  className,
+}: {
+  children: React.ReactNode;
+  speed?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const range = 46 * speed;
+  const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
+  return (
+    <motion.div ref={ref} className={className} style={reduce ? undefined : { y }}>
+      {children}
+    </motion.div>
+  );
+}
+
+/* Image that fades in once loaded (lazy by default). */
+function LazyImg({
+  src,
+  alt = '',
+  style,
+  eager = false,
+}: {
+  src: string;
+  alt?: string;
+  style?: React.CSSProperties;
+  eager?: boolean;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      style={style}
+      className={`lazy-img ${loaded ? 'loaded' : ''}`}
+      onLoad={() => setLoaded(true)}
+    />
+  );
+}
+
+/* Mounts children only when the placeholder nears the viewport, so heavy
+   sections (the Three.js scene) cost nothing until they are close. */
+function LazyMount({ children, className }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '700px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={className}>
+      {near ? children : null}
+    </div>
   );
 }
 
@@ -90,28 +168,31 @@ function RegMarks() {
   );
 }
 
-function FigHead({
-  fig,
+function SectionHead({
+  no,
+  label,
   title,
   caption,
   split = false,
 }: {
-  fig: string;
+  no: string;
+  label: string;
   title: string;
   caption: string;
   split?: boolean;
 }) {
   return (
-    <div className={`fig-head ${split ? 'fig-head-split' : ''}`}>
+    <div className={`sec-head ${split ? 'sec-head-split' : ''}`}>
       <Reveal>
-        <div className="fig-kicker">
+        <div className="sec-kicker">
           <span className="sq" aria-hidden="true" />
-          <span className="fig-no">{fig}</span>
-          <span className="fig-rule" aria-hidden="true" />
+          <span className="sec-no">{no}</span>
+          <span className="sec-label">{label}</span>
+          <span className="sec-rule" aria-hidden="true" />
         </div>
-        <div className="fig-head-body">
+        <div className="sec-head-body">
           <h2>{title}</h2>
-          <p className="fig-caption">{caption}</p>
+          <p className="sec-caption">{caption}</p>
         </div>
       </Reveal>
     </div>
@@ -511,7 +592,7 @@ function StackTeardown() {
         </motion.article>
       ))}
       <p className="chart-scale">
-        Exploded view: the same four layers as Fig. 00. Hover or focus a layer to lift it out of
+        Exploded view: the same four layers as the hero teardown. Hover or focus a layer to lift it out of
         the stack. Full instrument list below.
       </p>
     </div>
@@ -570,11 +651,10 @@ function ExhibitCarousel() {
               style={{ pointerEvents: d === 0 ? 'auto' : 'none', visibility: ad > 2 ? 'hidden' : 'visible' }}
             >
               <div className="exhibit-visual" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={EXHIBIT_VISUALS[i].src} alt="" loading="lazy" style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
+                <LazyImg src={EXHIBIT_VISUALS[i].src} style={{ objectPosition: EXHIBIT_VISUALS[i].pos }} />
               </div>
               <div className="exhibit-strip">
-                <span className="exhibit-no">Exhibit {String(i + 1).padStart(2, '0')}</span>
+                <span className="exhibit-no">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
                 <span className={`exhibit-stamp ${p.record ? 'record' : ''}`}>{p.status}</span>
               </div>
               <h3>{p.title}</h3>
@@ -596,10 +676,10 @@ function ExhibitCarousel() {
         })}
       </div>
       <p className="carousel-live" aria-live="polite">
-        Exhibit {String(index + 1).padStart(2, '0')} of {String(n).padStart(2, '0')}: {PROJECTS[index].title}
+        Project {index + 1} of {n}: {PROJECTS[index].title}
       </p>
       <div className="carousel-controls">
-        <button type="button" className="carousel-arrow" aria-label="Previous exhibit" onClick={() => goTo(index - 1)}>
+        <button type="button" className="carousel-arrow" aria-label="Previous project" onClick={() => goTo(index - 1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" strokeWidth="1.8" /></svg>
         </button>
         <div className="carousel-dots">
@@ -608,13 +688,13 @@ function ExhibitCarousel() {
               key={p.title}
               type="button"
               className={`carousel-dot ${i === index ? 'active' : ''}`}
-              aria-label={`Show exhibit ${i + 1}: ${p.title}`}
+              aria-label={`Show project ${i + 1}: ${p.title}`}
               aria-current={i === index}
               onClick={() => goTo(i)}
             />
           ))}
         </div>
-        <button type="button" className="carousel-arrow" aria-label="Next exhibit" onClick={() => goTo(index + 1)}>
+        <button type="button" className="carousel-arrow" aria-label="Next project" onClick={() => goTo(index + 1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" strokeWidth="1.8" /></svg>
         </button>
       </div>
@@ -715,7 +795,7 @@ const Home: React.FC = () => {
             <a href="#builder" onClick={(e) => { e.preventDefault(); go('builder'); }}>Builder</a>
             <a href="#skills" onClick={(e) => { e.preventDefault(); go('skills'); }}>Instruments</a>
             <a href="#experience" onClick={(e) => { e.preventDefault(); go('experience'); }}>Experience</a>
-            <a href="#projects" onClick={(e) => { e.preventDefault(); go('projects'); }}>Exhibits</a>
+            <a href="#projects" onClick={(e) => { e.preventDefault(); go('projects'); }}>Projects</a>
             <a href="#process" onClick={(e) => { e.preventDefault(); go('process'); }}>Process</a>
             <button type="button" className="btn btn-ink btn-small" onClick={() => go('contact')}>
               Get in touch
@@ -726,7 +806,10 @@ const Home: React.FC = () => {
 
       <main id="home">
         {/* ---------- hero ---------- */}
-        <section className="hero">
+        <section className="hero hero-dark">
+          <div className="hero-glow hero-glow-blue" aria-hidden="true" />
+          <div className="hero-glow hero-glow-red" aria-hidden="true" />
+          <Parallax speed={0.35} className="hero-bg-parallax">
           <svg className="contours" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <g fill="none">
               <path d="M-40 520 C 220 430, 380 560, 640 470 S 1060 380, 1260 450" />
@@ -739,6 +822,7 @@ const Home: React.FC = () => {
               <path d="M-40 170 C 360 165, 580 245, 780 200 S 1200 140, 1260 170" />
             </g>
           </svg>
+          </Parallax>
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <Reveal>
@@ -777,7 +861,7 @@ const Home: React.FC = () => {
               <Reveal delay={0.24}>
                 <div className="hero-actions">
                   <button type="button" className="btn btn-ink" onClick={() => go('projects')}>
-                    Inspect the exhibits
+                    See the projects
                   </button>
                   <button type="button" className="btn btn-paper" onClick={() => go('contact')}>
                     Get in touch
@@ -787,53 +871,59 @@ const Home: React.FC = () => {
               <Reveal delay={0.32}>
                 <p className="hero-meta">
                   <span className="status-dot" aria-hidden="true" />
-                  Remote, open for contract and freelance work. Contact details in Fig. 08.
+                  Remote, open for contract and freelance work. Contact details at the end of this page.
                 </p>
               </Reveal>
             </div>
 
             <Reveal delay={0.2} className="hero-panel-wrap">
-              <figure className="teardown-figure">
-                <RegMarks />
-                <div className="teardown-frame">
-                  <TeardownScene />
+              <Parallax speed={0.75}>
+              <div className="hero-teardown">
+                <div className="teardown-stage">
+                  <LazyMount className="teardown-lazy">
+                    <TeardownScene />
+                  </LazyMount>
                   <span className="teardown-tag tag-ui" aria-hidden="true">01 — Interface</span>
                   <span className="teardown-tag tag-api" aria-hidden="true">02 — API</span>
                   <span className="teardown-tag tag-data" aria-hidden="true">03 — Data</span>
                   <span className="teardown-tag tag-ai" aria-hidden="true">04 — AI core</span>
                 </div>
-                <figcaption className="teardown-caption">
-                  <span>Fig. 00 — Every product, taken apart</span>
+                <p className="teardown-caption">
+                  <span>Every product, taken apart</span>
                   <span className="caption-hint">Drag to rotate, scroll to separate</span>
-                </figcaption>
+                </p>
                 <dl className="record-list record-compact">
                   <div>
                     <dt>Flagship</dt>
                     <dd>BinaHub, live in production</dd>
                   </div>
                   <div>
-                    <dt>Exhibits</dt>
+                    <dt>Projects</dt>
                     <dd>8 shipped products, each with a live demo or code link</dd>
                   </div>
                 </dl>
-              </figure>
+              </div>
+              </Parallax>
             </Reveal>
           </div>
         </section>
 
         {/* ---------- fig 01: measured output ---------- */}
-        <section className="section" id="evidence">
+        <section className="section section-evidence" id="evidence">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 01"
+            <SectionHead
+              no="01"
+              label="Evidence"
               title="Measured output, drawn to scale"
               caption="Four numbers from systems in production today, on one shared 0–200 axis. Each note names the system the number comes from."
             />
             <Reveal>
+              <Parallax speed={0.3}>
               <div className="chart-panel chart-panel-contour">
                 <RegMarks />
                 <StatChart />
               </div>
+              </Parallax>
             </Reveal>
           </div>
         </section>
@@ -841,8 +931,9 @@ const Home: React.FC = () => {
         {/* ---------- fig 02: the builder, in cutaway ---------- */}
         <section className="section section-builder" id="builder">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 02"
+            <SectionHead
+              no="02"
+              label="The builder"
               title="The builder, in cutaway"
               caption="One studio in section: where products are built, where they are kept running, and where the next one is chosen."
               split
@@ -900,12 +991,13 @@ const Home: React.FC = () => {
         </section>
 
         {/* ---------- fig 03: instruments ---------- */}
-        <section className="section" id="skills">
+        <section className="section section-skills" id="skills">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 03"
+            <SectionHead
+              no="03"
+              label="Skills"
               title="The stack, layer by layer"
-              caption="The same four layers as Fig. 00, taken apart. The full tool list follows as a spec sheet."
+              caption="The same four layers as the hero teardown, taken apart. The full tool list follows as a spec sheet."
             />
             <Reveal>
               <StackTeardown />
@@ -930,10 +1022,11 @@ const Home: React.FC = () => {
         </section>
 
         {/* ---------- experience ---------- */}
-        <section className="section" id="experience">
+        <section className="section section-experience" id="experience">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 04"
+            <SectionHead
+              no="04"
+              label="Experience"
               title="Production work and the path to it"
               caption="Record A is the work now running in production. Record B is the self-taught path that produced it."
               split
@@ -1020,10 +1113,11 @@ const Home: React.FC = () => {
         {/* ---------- exhibits: dark block, stacked carousel ---------- */}
         <section className="section section-dark section-exhibits" id="projects">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 05"
-              title="Exhibits 01–08: eight shipped products"
-              caption="Exhibit 01 is the flagship. Every card shows the live product itself and links to its demo or code, so each claim on this page can be checked."
+            <SectionHead
+              no="05"
+              label="Projects"
+              title="Eight shipped products"
+              caption="BinaHub leads as the flagship. Every card shows the live product itself and links to its demo or code, so each claim on this page can be checked."
             />
             <Reveal>
               <ExhibitCarousel />
@@ -1032,12 +1126,13 @@ const Home: React.FC = () => {
         </section>
 
         {/* ---------- process: how I work ---------- */}
-        <section className="section" id="process">
+        <section className="section section-process" id="process">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 05b"
+            <SectionHead
+              no="06"
+              label="Process"
               title="How I work"
-              caption="The same five steps behind BinaHub, WUUS, and every exhibit above."
+              caption="The same five steps behind BinaHub, WUUS, and every project above."
             />
             <ol className="process-list">
               {PROCESS.map((step, i) => (
@@ -1057,18 +1152,21 @@ const Home: React.FC = () => {
         </section>
 
         {/* ---------- fig 05: trajectory ---------- */}
-        <section className="section" id="philosophy">
+        <section className="section section-trajectory" id="philosophy">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 06"
+            <SectionHead
+              no="07"
+              label="Trajectory"
               title="The trajectory, plotted"
               caption="2021 to now: bootcamp, self-taught Next.js, AI-assisted coding, then AI-directed development with human verification."
             />
             <Reveal>
+              <Parallax speed={0.3}>
               <div className="chart-panel">
                 <RegMarks />
                 <SlopeChart />
               </div>
+              </Parallax>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="body-copy">
@@ -1087,8 +1185,9 @@ const Home: React.FC = () => {
         {/* ---------- why me: the dark interlude ---------- */}
         <section className="section section-dark" id="why-me">
           <div className="wrap">
-            <FigHead
-              fig="Fig. 07"
+            <SectionHead
+              no="08"
+              label="Why me"
               title="Three findings from the record"
               caption="Each finding ends with the verdict the evidence supports."
             />
@@ -1124,13 +1223,13 @@ const Home: React.FC = () => {
         </section>
 
         {/* ---------- contact ---------- */}
-        <section className="section" id="contact">
+        <section className="section section-contact" id="contact">
           <div className="wrap">
             <Reveal>
               <div className="contact-panel contact-panel-blueprint">
                 <RegMarks />
                 <div className="panel-head">
-                  <span>Fig. 08 — Correspondence</span>
+                  <span>Correspondence</span>
                   <span>Remote, Indonesia (UTC+7)</span>
                 </div>
                 <h2 className="contact-title">Have a product to ship? Start with the outcome.</h2>
@@ -1172,11 +1271,13 @@ const Home: React.FC = () => {
           <span>Faisal Alfarizi, AI-Native Product Builder</span>
           <span className="colophon">Tasikmalaya, Indonesia. Shipping since 2021.</span>
         </div>
+        <Parallax speed={0.45}>
         <div className="footer-wordmark" aria-hidden="true">
           <span>
             FAISAL<span className="sq sq-big" />
           </span>
         </div>
+        </Parallax>
       </footer>
 
       <AnimatePresence>
