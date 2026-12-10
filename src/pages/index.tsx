@@ -6,6 +6,7 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
 } from 'framer-motion';
 import {
   FaArrowUp,
@@ -30,7 +31,7 @@ import {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* Scroll reveal: rise + fade (clip-path would starve IntersectionObserver). */
+/* Editorial reveal: a calm rise, like a page settling. */
 function Reveal({
   children,
   delay = 0,
@@ -44,13 +45,28 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 22 }}
+      initial={reduce ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.58, delay, ease: EASE }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </motion.div>
+  );
+}
+
+/* A hairline that draws itself when it enters the page. */
+function DrawRule({ className, delay = 0 }: { className: string; delay?: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.span
+      className={className}
+      aria-hidden="true"
+      initial={reduce ? false : { scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 1, delay, ease: EASE }}
+    />
   );
 }
 
@@ -66,7 +82,7 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
       return;
     }
     const start = performance.now();
-    const duration = 1100;
+    const duration = 1300;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
@@ -81,54 +97,16 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
   return (
     <span ref={ref}>
       {value}
-      {suffix}
+      {suffix && <span className="suffix">{suffix}</span>}
     </span>
   );
 }
 
-/* Printed hero: three plates arrive in drum order, ghosts converge. */
-function PrintStage() {
-  const reduce = useReducedMotion();
-  const sweep = (delay: number) => ({
-    initial: reduce ? false : { clipPath: 'inset(0 100% 0 0)' },
-    animate: { clipPath: 'inset(0 0% 0 0)' },
-    transition: { duration: 0.7, delay, ease: EASE },
-  });
-  const ghost = (fromX: number, fromY: number, toX: number, toY: number, delay: number) => ({
-    initial: reduce ? false : { x: fromX, y: fromY, opacity: 0 },
-    animate: { x: toX, y: toY, opacity: 1 },
-    transition: { type: 'spring' as const, stiffness: 90, damping: 13, delay },
-  });
-
-  return (
-    <div className="print-stage" role="img" aria-label="Printed monogram FA in three risograph inks">
-      <motion.div className="field-blue" {...sweep(0.55)} />
-      <motion.div className="disc-yellow" {...sweep(0.15)} />
-      <motion.div className="disc-pink" {...sweep(0.35)} />
-      <div className="mono-stack" aria-hidden="true">
-        <motion.span className="mono mono-y" {...ghost(46, 34, 7, 6, 0.5)}>FA</motion.span>
-        <motion.span className="mono mono-p" {...ghost(-42, -30, -6, -4, 0.65)}>FA</motion.span>
-        <motion.span className="mono mono-b" {...ghost(0, 40, 0, 0, 0.8)}>FA</motion.span>
-      </div>
-      <motion.div className="hill" {...sweep(0.95)} />
-      <motion.div
-        className="print-caption"
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 1.15, ease: EASE }}
-      >
-        <span>Tasikmalaya, Indonesia</span>
-        <span className="ship">shipping since 2021</span>
-      </motion.div>
-    </div>
-  );
-}
-
 const STATS = [
-  { figure: 186, suffix: '', label: 'API routes in the BinaHub platform', color: 'var(--blue)', band: 'band-60' },
-  { figure: 107, suffix: '', label: 'Database migrations shipped', color: 'var(--violet)', band: 'band-40' },
-  { figure: 60, suffix: '+', label: 'Automated tests guarding WUUS', color: 'var(--green)', band: 'band-60' },
-  { figure: 18, suffix: '', label: 'EVM chains integrated in MultiChainGM', color: 'var(--orange)', band: 'band-40' },
+  { figure: 186, suffix: '', label: 'API routes in the BinaHub platform' },
+  { figure: 107, suffix: '', label: 'Database migrations shipped' },
+  { figure: 60, suffix: '+', label: 'Automated tests guarding WUUS' },
+  { figure: 18, suffix: '', label: 'EVM chains integrated in MultiChainGM' },
 ];
 
 const STACK = [
@@ -153,13 +131,11 @@ const STACK = [
 const SKILLS: Array<{
   icon: React.ReactNode;
   title: string;
-  plate: string;
   items: string[];
 }> = [
   {
     icon: <FaRobot />,
     title: 'AI Engine & Integration',
-    plate: 'pink',
     items: [
       'OpenRouter / 9Router model routing',
       'Custom agentic architecture',
@@ -170,19 +146,16 @@ const SKILLS: Array<{
   {
     icon: <SiReact />,
     title: 'Frontend Development',
-    plate: 'blue',
     items: ['React', 'Next.js', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
     icon: <SiNodedotjs />,
     title: 'Backend & API',
-    plate: 'green',
     items: ['Node.js', 'Authentication', 'API integration', 'RESTful APIs'],
   },
   {
     icon: <FaWandMagicSparkles />,
     title: 'Automation Stack',
-    plate: 'yellow',
     items: [
       'Resend for emails and reporting',
       'Automated business reporting workflows',
@@ -193,7 +166,6 @@ const SKILLS: Array<{
   {
     icon: <FaShieldHalved />,
     title: 'Security & Best Practices',
-    plate: 'violet',
     items: [
       'Webhook signature verification (HMAC)',
       'Strict CSP / HSTS headers',
@@ -203,39 +175,23 @@ const SKILLS: Array<{
   {
     icon: <SiEthereum />,
     title: 'Web3 Integration (Frontend)',
-    plate: 'orange',
     items: ['Ethers.js', 'web3.js', 'Thirdweb SDK', 'EVM wallet & contract integration'],
   },
   {
     icon: <SiGraphql />,
     title: 'Graph Protocol & Subgraph',
-    plate: 'pink',
     items: ['Subgraph', 'GraphQL', 'Data indexing'],
   },
   {
     icon: <SiMongodb />,
     title: 'NoSQL Databases',
-    plate: 'green',
     items: ['MongoDB', 'Mongoose', 'Atlas'],
   },
   {
     icon: <SiDocker />,
     title: 'Infrastructure & DevOps',
-    plate: 'blue',
     items: ['GitHub', 'Docker', 'VPS'],
   },
-];
-
-/* Two-plate band recipes per project: base field + overprint disc. */
-const BANDS = [
-  { base: 'var(--blue)', disc: 'var(--pink)', dots: 'var(--yellow)', discPos: { width: 150, height: 150, right: -30, top: -60 } },
-  { base: 'var(--pink)', disc: 'var(--yellow)', dots: 'var(--blue)', discPos: { width: 120, height: 120, left: -24, bottom: -55 } },
-  { base: 'var(--yellow)', disc: 'var(--blue)', dots: 'var(--pink)', discPos: { width: 140, height: 140, right: 26, bottom: -70 } },
-  { base: 'var(--violet)', disc: 'var(--yellow)', dots: 'var(--pink)', discPos: { width: 110, height: 110, left: 30, top: -50 } },
-  { base: 'var(--green)', disc: 'var(--pink)', dots: 'var(--yellow)', discPos: { width: 130, height: 130, right: -20, top: -40 } },
-  { base: 'var(--orange)', disc: 'var(--blue)', dots: 'var(--yellow)', discPos: { width: 120, height: 120, left: -30, top: -45 } },
-  { base: 'var(--blue)', disc: 'var(--yellow)', dots: 'var(--pink)', discPos: { width: 160, height: 160, right: 40, top: -80 } },
-  { base: 'var(--pink)', disc: 'var(--blue)', dots: 'var(--yellow)', discPos: { width: 115, height: 115, left: 48, bottom: -60 } },
 ];
 
 const PROJECTS: Array<{
@@ -316,12 +272,11 @@ const PROJECTS: Array<{
   },
 ];
 
-/* The path gains one plate per era: yellow → +pink → +blue → full overprint. */
 const PATH = [
-  { year: '2021', what: 'Free bootcamp', note: 'One-month full-stack training, first static sites', cls: 's1' },
-  { year: '2024', what: 'Self-taught Next.js', note: 'TypeScript and full Web3 dApp frontends', cls: 's2' },
-  { year: '2025', what: 'AI-assisted coding', note: 'One product iterated for a full year', cls: 's3' },
-  { year: 'Now', what: 'AI-directed, human-verified', note: 'BinaHub in production, tests and CI gates', cls: 's4' },
+  { year: '2021', what: 'Free bootcamp', note: 'One-month full-stack training, first static sites' },
+  { year: '2024', what: 'Self-taught Next.js', note: 'TypeScript and full Web3 dApp frontends' },
+  { year: '2025', what: 'AI-assisted coding', note: 'One product iterated for a full year' },
+  { year: 'Now', what: 'AI-directed, human-verified', note: 'BinaHub in production, tests and CI gates' },
 ];
 
 const WHY = [
@@ -330,31 +285,26 @@ const WHY = [
     title: 'Ships Complete Products Solo',
     description:
       'I built BinaHub from zero alone and run it in production — API, database, portals, and automation included. You get a finished, working product, not a prototype that needs rescuing.',
-    cls: 'w-blue',
   },
   {
     icon: <FaRobot />,
     title: 'AI-Directed, Human-Verified',
     description:
       'AI agents write the code; I own the architecture, the verification, and the outcome — automated tests, CI gates, webhook security, and honest status reporting on every delivery.',
-    cls: 'w-pink',
   },
   {
     icon: <FaBriefcase />,
     title: 'Business Automation Focus',
     description:
       'From AI assessment and report generation to sales-chat and proposal automation, I build systems that remove manual work from real business workflows — the same systems running inside BinaHub today.',
-    cls: 'w-yellow',
   },
 ];
 
 const Home: React.FC = () => {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  /* plates travel at slightly different rates — misregistration in motion */
-  const pYellow = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
-  const pPink = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
-  const pBlue = useSpring(scrollYProgress, { stiffness: 160, damping: 22, mass: 0.35 });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+  const heroY = useTransform(scrollYProgress, [0, 0.12], [0, reduce ? 0 : -14]);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -368,19 +318,14 @@ const Home: React.FC = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 
   const heroIn = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 22 },
+    initial: reduce ? false : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay, ease: EASE },
+    transition: { duration: 0.75, delay, ease: EASE },
   });
 
   return (
     <>
-      <div className="grain" aria-hidden="true" />
-      <div className="progress-strip" aria-hidden="true">
-        <motion.div className="plate p-yellow" style={{ scaleX: pYellow }} />
-        <motion.div className="plate p-pink" style={{ scaleX: pPink }} />
-        <motion.div className="plate p-blue" style={{ scaleX: pBlue }} />
-      </div>
+      <motion.div className="progress-line" style={{ scaleX: progress }} aria-hidden="true" />
 
       <header className="topbar">
         <div className="wrap topbar-inner">
@@ -400,42 +345,46 @@ const Home: React.FC = () => {
       </header>
 
       <main id="home">
-        {/* ---------- hero ---------- */}
+        {/* ---------- hero: front page ---------- */}
         <section className="hero">
           <div className="wrap">
+            <motion.div className="hero-kicker" {...heroIn(0)}>
+              <span>Portfolio · 2027 Edition</span>
+              <DrawRule className="rule-grow" delay={0.25} />
+              <span className="avail">
+                <span className="status-dot" aria-hidden="true" />
+                Remote — open for contract &amp; freelance
+              </span>
+            </motion.div>
+
+            <motion.h1 style={{ y: heroY }} {...heroIn(0.1)}>
+              I build working <em>AI products</em>, end to end.
+            </motion.h1>
+
+            <motion.p className="hero-name" {...heroIn(0.2)}>
+              Faisal Alfarizi <span className="role">— AI-Native Product Builder</span>
+            </motion.p>
+
             <div className="hero-grid">
-              <div>
-                <motion.span className="availability" {...heroIn(0)}>
-                  <span className="status-dot" aria-hidden="true" />
-                  Remote · Open for contract &amp; freelance
-                </motion.span>
-
-                <motion.h1 {...heroIn(0.08)}>
-                  I build working <span className="accent-word">AI products</span>, end to end.
-                </motion.h1>
-
-                <motion.p className="hero-role" {...heroIn(0.16)}>
-                  Faisal Alfarizi — AI-Native Product Builder
-                </motion.p>
-
-                <motion.p className="hero-lede" {...heroIn(0.24)}>
+              <motion.div {...heroIn(0.3)}>
+                <p className="hero-lede">
                   I direct AI coding agents to ship complete web and AI products — architecture,
                   backend, frontend, automation, and deployment — and I verify everything that
                   ships. My flagship proof is{' '}
                   <strong>BinaHub, a business platform I built solo from zero</strong> and operate
                   in production today.
-                </motion.p>
+                </p>
 
-                <motion.div className="hero-actions" {...heroIn(0.32)}>
+                <div className="hero-actions">
                   <button type="button" className="btn btn-ink" onClick={() => go('projects')}>
                     View projects
                   </button>
                   <button type="button" className="btn btn-ghost" onClick={() => go('contact')}>
                     Get in touch
                   </button>
-                </motion.div>
+                </div>
 
-                <motion.div className="hero-socials" {...heroIn(0.4)}>
+                <div className="hero-socials">
                   <a className="icon-link" href="mailto:faisal.alfariziak@gmail.com" aria-label="Email">
                     <FaEnvelope />
                   </a>
@@ -466,42 +415,58 @@ const Home: React.FC = () => {
                   >
                     <FaTelegram />
                   </a>
-                </motion.div>
-              </div>
+                </div>
+              </motion.div>
 
-              <PrintStage />
+              <motion.aside className="edition-card" aria-label="Profile summary" {...heroIn(0.42)}>
+                <span className="ed-kicker">The builder</span>
+                <div className="ed-monogram" aria-hidden="true">
+                  F<span>A</span>
+                </div>
+                <DrawRule className="ed-line" delay={0.7} />
+                <dl>
+                  <div className="ed-row">
+                    <dt>Based in</dt>
+                    <dd>Tasikmalaya, Indonesia</dd>
+                  </div>
+                  <div className="ed-row">
+                    <dt>Flagship</dt>
+                    <dd>BinaHub — live in production</dd>
+                  </div>
+                  <div className="ed-row">
+                    <dt>Method</dt>
+                    <dd>AI-directed, human-verified</dd>
+                  </div>
+                  <div className="ed-row">
+                    <dt>Shipping since</dt>
+                    <dd>2021</dd>
+                  </div>
+                </dl>
+              </motion.aside>
             </div>
 
             <div className="stats">
               {STATS.map((s, i) => (
-                <Reveal key={s.label} delay={i * 0.07}>
+                <Reveal key={s.label} delay={i * 0.08}>
                   <div className="stat">
-                    <div className="figure" style={{ color: s.color }}>
+                    <div className="figure">
                       <CountUp to={s.figure} suffix={s.suffix} />
                     </div>
                     <div className="label">{s.label}</div>
-                    <motion.div
-                      className={`band ${s.band}`}
-                      style={{ color: s.color }}
-                      initial={reduce ? false : { scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.8, delay: 0.15 + i * 0.07, ease: EASE }}
-                    />
+                    <DrawRule className="stat-rule" delay={0.2 + i * 0.08} />
                   </div>
                 </Reveal>
               ))}
             </div>
-          </div>
 
-          <div className="marquee" aria-hidden="true">
-            <div className="marquee-track">
-              {[...STACK, ...STACK].map((name, i) => (
-                <span className="marquee-item" key={`${name}-${i}`}>
+            <p className="stack-line">
+              {STACK.map((name, i) => (
+                <React.Fragment key={name}>
+                  {i > 0 && <b> · </b>}
                   {name}
-                </span>
+                </React.Fragment>
               ))}
-            </div>
+            </p>
           </div>
         </section>
 
@@ -517,21 +482,20 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </Reveal>
-            <div className="skill-grid">
+            <div className="skill-list">
               {SKILLS.map((s, i) => (
-                <Reveal key={s.title} delay={(i % 3) * 0.06}>
-                  <article className={`skill-card c-${s.plate}`}>
-                    <div className="skill-top">
-                      <span className={`skill-glyph g-${s.plate}`}>{s.icon}</span>
-                      <h3>{s.title}</h3>
-                    </div>
-                    <div className="chip-row">
+                <Reveal key={s.title} delay={Math.min(i, 4) * 0.04}>
+                  <article className="skill-row">
+                    <span className="skill-num">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>
+                      {s.icon}
+                      {s.title}
+                    </h3>
+                    <p className="skill-items">
                       {s.items.map((item) => (
-                        <span className="chip" key={item}>
-                          {item}
-                        </span>
+                        <span key={item}>{item}</span>
                       ))}
-                    </div>
+                    </p>
                   </article>
                 </Reveal>
               ))}
@@ -551,17 +515,15 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </Reveal>
-            <div className="timeline">
+            <div className="exp-grid">
               <Reveal>
                 <article className="exp-card">
-                  <div className="exp-meta">
-                    <span className="period">2024 — Present</span>
-                    <h3>AI-Native Product Builder — BinaHub &amp; Independent Products</h3>
-                    <p>
-                      Building and operating complete web and AI products solo, directing AI coding
-                      agents end to end: architecture, implementation, verification, and deployment.
-                    </p>
-                  </div>
+                  <span className="period">2024 — Present</span>
+                  <h3>AI-Native Product Builder — BinaHub &amp; Independent Products</h3>
+                  <p className="exp-intro">
+                    Building and operating complete web and AI products solo, directing AI coding
+                    agents end to end: architecture, implementation, verification, and deployment.
+                  </p>
                   <ul className="exp-list">
                     <li>
                       <strong>BinaHub, built from zero, live in production</strong> (binahub.id): a
@@ -587,18 +549,16 @@ const Home: React.FC = () => {
                   </ul>
                 </article>
               </Reveal>
-              <Reveal>
-                <article className="exp-card alt">
-                  <div className="exp-meta">
-                    <span className="period">2021 — Present</span>
-                    <h3>Self-Taught Path — Bootcamp to AI-Directed Development</h3>
-                    <p>
-                      No formal IT background. Started with a free one-month full-stack bootcamp in
-                      2021, taught myself HTML and Next.js from YouTube, then moved through
-                      AI-assisted coding to a full AI-directed workflow — shipping a real product at
-                      every stage.
-                    </p>
-                  </div>
+              <Reveal delay={0.1}>
+                <article className="exp-card">
+                  <span className="period">2021 — Present</span>
+                  <h3>Self-Taught Path — Bootcamp to AI-Directed Development</h3>
+                  <p className="exp-intro">
+                    No formal IT background. Started with a free one-month full-stack bootcamp in
+                    2021, taught myself HTML and Next.js from YouTube, then moved through
+                    AI-assisted coding to a full AI-directed workflow — shipping a real product at
+                    every stage.
+                  </p>
                   <ul className="exp-list">
                     <li>
                       <strong>2021:</strong> completed a free one-month full-stack web development
@@ -639,51 +599,35 @@ const Home: React.FC = () => {
               </div>
             </Reveal>
             <div className="project-grid">
-              {PROJECTS.map((p, i) => {
-                const band = BANDS[i % BANDS.length];
-                return (
-                  <Reveal key={p.title} delay={(i % 3) * 0.06}>
-                    <article className="project-card">
-                      <div className="project-band" style={{ background: band.base }} aria-hidden="true">
-                        <div
-                          className="band-dots"
-                          style={{
-                            color: band.dots,
-                            backgroundImage: 'radial-gradient(circle, currentColor 1.5px, transparent 1.6px)',
-                            backgroundSize: '8px 8px',
-                          }}
-                        />
-                        <div className="disc" style={{ background: band.disc, ...band.discPos }} />
-                      </div>
-                      <div className="project-top">
-                        <span className="project-index">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="project-status">{p.status}</span>
-                      </div>
-                      <div className="project-body">
-                        <h3>{p.title}</h3>
-                        <p>{p.description}</p>
-                        <div className="project-tags">
-                          {p.tags.map((t) => (
-                            <span key={t}>{t}</span>
-                          ))}
-                        </div>
-                        <div className="project-links">
-                          {p.demoLink && (
-                            <a href={p.demoLink} target="_blank" rel="noopener noreferrer">
-                              Live demo <FaArrowUpRightFromSquare />
-                            </a>
-                          )}
-                          {p.repoLink && (
-                            <a href={p.repoLink} target="_blank" rel="noopener noreferrer">
-                              <FaGithub /> Code
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </article>
-                  </Reveal>
-                );
-              })}
+              {PROJECTS.map((p, i) => (
+                <Reveal key={p.title} delay={(i % 2) * 0.08}>
+                  <article className="project-card">
+                    <div className="project-top">
+                      <span className="project-index">No. {String(i + 1).padStart(2, '0')}</span>
+                      <span className="project-status">{p.status}</span>
+                    </div>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <div className="project-tags">
+                      {p.tags.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                    <div className="project-links">
+                      {p.demoLink && (
+                        <a href={p.demoLink} target="_blank" rel="noopener noreferrer">
+                          Live demo <FaArrowUpRightFromSquare />
+                        </a>
+                      )}
+                      {p.repoLink && (
+                        <a href={p.repoLink} target="_blank" rel="noopener noreferrer">
+                          <FaGithub /> Code
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -694,36 +638,31 @@ const Home: React.FC = () => {
             <Reveal>
               <div className="philosophy">
                 <span className="section-index">04</span>
-                <h2 style={{ marginTop: 8 }}>My learning philosophy &amp; drive</h2>
-                <p>
+                <h2>My learning philosophy &amp; drive</h2>
+                <p className="pull">
+                  “I learn by shipping: every stage produced a real product, from static sites to
+                  Web3 dApps to the platform I now operate in production.”
+                </p>
+                <p className="body-copy">
                   My path was{' '}
                   <strong>
                     bootcamp (2021) → self-taught HTML and Next.js → AI-assisted coding → full
                     AI-directed development
                   </strong>
-                  . I learn by shipping: every stage produced a real product, from static sites to
-                  Web3 dApps to the BinaHub platform I now operate in production. I direct AI
-                  agents to build, and I verify what they produce — tests, CI gates, security
-                  checks — before anything reaches users.
+                  . I direct AI agents to build, and I verify what they produce — tests, CI gates,
+                  security checks — before anything reaches users.
                 </p>
                 <div className="path-steps">
                   {PATH.map((s, i) => (
                     <motion.div
-                      className={`path-step ${s.cls}`}
+                      className="path-step"
                       key={s.year}
-                      initial={reduce ? false : { opacity: 0, x: -18 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={reduce ? false : { opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.5, delay: i * 0.16, ease: EASE }}
+                      transition={{ duration: 0.6, delay: i * 0.14, ease: EASE }}
                     >
-                      <motion.span
-                        className="step-roller"
-                        aria-hidden="true"
-                        initial={reduce ? false : { scaleX: 1 }}
-                        whileInView={{ scaleX: 0 }}
-                        viewport={{ once: true, amount: 0.4 }}
-                        transition={{ duration: 0.55, delay: i * 0.16, ease: EASE }}
-                      />
+                      <DrawRule className="step-rule" delay={i * 0.14} />
                       <div className="year">{s.year}</div>
                       <div className="what">{s.what}</div>
                       <div className="note">{s.note}</div>
@@ -748,8 +687,8 @@ const Home: React.FC = () => {
             </Reveal>
             <div className="why-grid">
               {WHY.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.07}>
-                  <article className={`why-card ${w.cls}`}>
+                <Reveal key={w.title} delay={i * 0.08}>
+                  <article className="why-card">
                     <span className="why-glyph">{w.icon}</span>
                     <h3>{w.title}</h3>
                     <p>{w.description}</p>
@@ -765,53 +704,41 @@ const Home: React.FC = () => {
           <div className="wrap">
             <Reveal>
               <div className="contact-panel">
-                <div
-                  className="disc"
-                  style={{ background: 'var(--pink)', width: 320, height: 320, right: -60, top: -120 }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="disc"
-                  style={{ background: 'var(--yellow)', width: 220, height: 220, right: 150, bottom: -110 }}
-                  aria-hidden="true"
-                />
-                <div className="contact-inner">
-                  <span className="section-index">06</span>
-                  <h2 style={{ marginTop: 8 }}>Let&apos;s build your product together</h2>
-                  <p>
-                    Have an MVP to ship, a workflow to automate, or AI features to add? Tell me the
-                    outcome you need — I reply with a scoped plan, fixed milestones, and honest
-                    timelines.
-                  </p>
-                  <div className="contact-actions">
-                    <a className="btn btn-ink" href="mailto:faisal.alfariziak@gmail.com">
-                      <FaEnvelope /> Email me
-                    </a>
-                    <a
-                      className="btn btn-ghost"
-                      href="https://github.com/faisalfarizi22"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <FaGithub /> GitHub — faisalfarizi22
-                    </a>
-                    <a
-                      className="btn btn-ghost"
-                      href="https://github.com/GM-Builder"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <FaGithub /> GitHub — GM-Builder
-                    </a>
-                    <a
-                      className="btn btn-ghost"
-                      href="https://t.me/beurchef"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <FaTelegram /> Telegram
-                    </a>
-                  </div>
+                <span className="section-index">06</span>
+                <h2>Let&apos;s build your product together</h2>
+                <p>
+                  Have an MVP to ship, a workflow to automate, or AI features to add? Tell me the
+                  outcome you need — I reply with a scoped plan, fixed milestones, and honest
+                  timelines.
+                </p>
+                <div className="contact-actions">
+                  <a className="btn btn-primary" href="mailto:faisal.alfariziak@gmail.com">
+                    <FaEnvelope /> Email me
+                  </a>
+                  <a
+                    className="btn"
+                    href="https://github.com/faisalfarizi22"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaGithub /> GitHub — faisalfarizi22
+                  </a>
+                  <a
+                    className="btn"
+                    href="https://github.com/GM-Builder"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaGithub /> GitHub — GM-Builder
+                  </a>
+                  <a
+                    className="btn"
+                    href="https://t.me/beurchef"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaTelegram /> Telegram
+                  </a>
                 </div>
               </div>
             </Reveal>
@@ -822,7 +749,7 @@ const Home: React.FC = () => {
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>Faisal Alfarizi — AI-Native Product Builder</span>
-          <span className="colophon">Printed in three inks · Set in Bricolage Grotesque &amp; Jost</span>
+          <span className="colophon">Set in Fraunces &amp; Inter · Printed on digital ivory</span>
         </div>
       </footer>
 
