@@ -3071,6 +3071,14 @@ h1, h2, h3, .hero-title, .contact-title, .dark-quote, .about-quote {
   .dash-uptime { width: 84px; padding: 8px 10px; }
   .dash-uptime strong { font-size: 1rem; }
   .dash-chart { height: 96px; }
+  .dash-scene { width: 92%; perspective-origin: 50% 50%; }
+  .dash-panel { transform: rotateY(-7deg) rotateX(3deg) rotate(-1deg); }
+  .dash-ghost { transform: rotateY(-7deg) rotateX(3deg) rotate(-1deg) translateZ(-24px); }
+  .dash-cards { gap: 8px; grid-template-columns: 0.9fr 0.9fr 1.3fr; }
+  .dash-card { padding: 10px; }
+  .dash-card span { font-size: 0.6rem; }
+  .dash-card strong { font-size: 0.92rem; }
+  .dash-env { font-size: 0.66rem !important; }
   .hero-stats > div { padding-right: 16px; margin-right: 16px; }
   .hero-stats dt { font-size: 1.5rem; }
   .hero-badge { font-size: 0.84rem; }
