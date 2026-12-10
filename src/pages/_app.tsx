@@ -1,32 +1,25 @@
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
-import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
+import { Bricolage_Grotesque, Jost } from 'next/font/google';
 import Layout from '../components/layout';
 
-const sora = Sora({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-sora',
+  weight: ['500', '700', '800'],
+  variable: '--font-bricolage',
   display: 'swap',
 });
 
-const inter = Inter({
+const jost = Jost({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jbMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-jbmono',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jost',
   display: 'swap',
 });
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <div className={`font-scope ${sora.variable} ${inter.variable} ${jbMono.variable}`}>
+    <div className={`font-scope ${bricolage.variable} ${jost.variable}`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
