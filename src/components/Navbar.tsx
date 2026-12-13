@@ -1,198 +1,187 @@
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaSun, FaMoon, FaBars, FaTimes, FaGlobe } from 'react-icons/fa';
-import { SiEthereum } from 'react-icons/si';
+import { FaSun, FaMoon, FaBars, FaTimes } from 'react-icons/fa';
 
 interface NavbarProps {
   isDarkMode: boolean;
   toggleDarkMode: () => void;
-  currentLanguage: string;
-  toggleLanguage: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ 
-  isDarkMode, 
-  toggleDarkMode, 
-  currentLanguage, 
-  toggleLanguage 
-}) => {
+const NAV_ITEMS = [
+  { name: 'Home', id: 'home' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'About', id: 'selfTaught' },
+  { name: 'Contact', id: 'contact' },
+];
+
+const Navbar: React.FC<NavbarProps> = ({ isDarkMode, toggleDarkMode }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
   const router = useRouter();
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (router.pathname !== '/') return;
-    
-    const sectionIds = navItems.map(item => item.id);
-    
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -80% 0px',
-      threshold: 0
-    };
-    
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-    
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    
-    sectionIds.forEach(id => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    
-    return () => {
-      sectionIds.forEach(id => {
-        const element = document.getElementById(id);
-        if (element) observer.unobserve(element);
-      });
-    };
-  }, [router.pathname]);
-
-  const navItems = [
-    { name: currentLanguage === 'en' ? 'Home' : 'Beranda', id: 'home' },
-    { name: currentLanguage === 'en' ? 'Skills' : 'Keahlian', id: 'skills' },
-    { name: currentLanguage === 'en' ? 'Experience' : 'Pengalaman', id: 'experience' },
-    { name: currentLanguage === 'en' ? 'Projects' : 'Proyek', id: 'projects' },
-    { name: currentLanguage === 'en' ? 'About' : 'Tentang', id: 'selfTaught' },
-    { name: currentLanguage === 'en' ? 'Contact' : 'Kontak', id: 'why-me' },
-  ];
-  
-  
-  const scrollToSection = (id: string): void => {
-    const element = document.getElementById(id);
-    if (element) {
-      
-      const navbar = document.querySelector('nav');
-      const navbarHeight = navbar ? navbar.offsetHeight : 0;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-    useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navbarVariants = {
-    transparent: { 
-      backgroundColor: 'rgba(10, 15, 24, 0)', 
-      boxShadow: '0 0 0 rgba(0, 0, 0, 0)' 
-    },
-    solid: { 
-      backgroundColor: 'rgba(10, 15, 24, 0.8)', 
-      backdropFilter: 'blur(12px)',
-      boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' 
-    }
-  };
+  useEffect(() => {
+    if (router.pathname !== '/') return;
 
-  const mobileMenuVariants = {
-    closed: { 
-      opacity: 0, 
-      y: -20,
-      transition: { 
-        duration: 0.2 
-      } 
-    },
-    open: { 
-      opacity: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.2 
-      } 
-    }
-  };
+    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      {
+        root: null,
+        rootMargin: '-25% 0px -65% 0px',
+        threshold: 0,
+      }
+    );
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [router.pathname]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  const scrollToSection = (id: string): void => {
+    const element = document.getElementById(id);
+    if (!element) return;
+    const navbar = document.querySelector('nav');
+    const navbarHeight = navbar ? navbar.offsetHeight : 0;
+    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
+    window.scrollTo({
+      top: Math.max(0, offsetPosition),
+      behavior: 'smooth',
+    });
   };
 
   return (
-    <motion.nav 
-      className={`fixed w-full top-0 left-0 z-50 py-4 px-6 lg:px-12 transition-all duration-300`}
-      initial="transparent"
-      animate={isScrolled ? "solid" : "transparent"}
-      variants={navbarVariants}
+    <nav
+      aria-label="Primary"
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ${
+        isScrolled
+          ? 'bg-[color:var(--nav-backdrop)] backdrop-blur-md border-b border-[color:var(--border-hairline)] shadow-sm'
+          : 'bg-transparent border-b border-transparent'
+      }`}
     >
-      <div className="container mx-auto flex justify-center items-center">
-        <div className="hidden md:flex items-center gap-8">
-        {navItems.map((item) => (
+      <div className="container mx-auto px-5 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => scrollToSection('home')}
+          className="min-h-[44px] px-2 -ml-2 inline-flex items-center gap-2 font-mono text-sm font-medium text-[color:var(--fg-primary)] hover:text-[color:var(--accent-ink)] transition-colors"
+        >
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[color:var(--bg-subtle)] border border-[color:var(--border-hairline)] text-xs text-[color:var(--accent-ink)]">
+            FA
+          </span>
+          <span className="hidden sm:inline">faisalfarizi</span>
+        </button>
+
+        <div className="hidden md:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = router.pathname === '/' && activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[color:var(--bg-subtle)] text-[color:var(--accent-ink)]'
+                    : 'text-[color:var(--fg-secondary)] hover:text-[color:var(--fg-primary)] hover:bg-[color:var(--bg-subtle)]'
+                }`}
+              >
+                {item.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-2">
           <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`text-sm hover:text-teal-400 transition-colors ${
-              router.pathname === '/' && activeSection === item.id
-                  ? 'text-teal-400 font-medium' 
-                  : 'text-neutral-300'
-              }`}
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={!isDarkMode}
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[color:var(--bg-surface)] border border-[color:var(--border-hairline)] text-[color:var(--fg-secondary)] hover:text-[color:var(--accent-ink)] hover:border-[color:var(--border-strong)] transition-colors"
           >
-              {item.name}
+            {isDarkMode ? <FaSun className="w-4 h-4" /> : <FaMoon className="w-4 h-4" />}
           </button>
-        ))}
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[color:var(--bg-surface)] border border-[color:var(--border-hairline)] text-[color:var(--fg-primary)] hover:text-[color:var(--accent-ink)] hover:border-[color:var(--border-strong)] transition-colors"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-menu"
+          >
+            {isMobileMenuOpen ? <FaTimes className="w-4 h-4" /> : <FaBars className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 
-        <div className="flex justify-end items-end">
-          <motion.button
-            onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-full bg-neutral-800/50 text-neutral-300 hover:text-teal-400 transition-colors"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
-          </motion.button>
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-nav-menu"
+          className="md:hidden bg-[color:var(--bg-surface)] border-t border-[color:var(--border-hairline)] px-5 py-3 shadow-lg"
+        >
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = router.pathname === '/' && activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`w-full text-left min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[color:var(--bg-subtle)] text-[color:var(--accent-ink)]'
+                        : 'text-[color:var(--fg-secondary)] hover:bg-[color:var(--bg-subtle)] hover:text-[color:var(--fg-primary)]'
+                    }`}
+                    onClick={() => {
+                      scrollToSection(item.id);
+                      setIsMobileMenuOpen(false);
+                    }}
+                  >
+                    {item.name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            className="md:hidden absolute top-full left-0 w-full bg-neutral-900/95 backdrop-blur-lg py-4 px-6 border-t border-neutral-800"
-            initial="closed"
-            animate="open"
-            exit="closed"
-            variants={mobileMenuVariants}
-          >
-            <ul className="flex flex-col gap-4">
-            {navItems.map((item) => (
-            <li key={item.id}>
-                <button
-                className={`block py-2 px-4 rounded-lg ${
-                    router.pathname === '/' && activeSection === item.id
-                    ? 'bg-teal-400/10 text-teal-400 font-medium' 
-                    : 'text-neutral-300 hover:bg-neutral-800/50'
-                } transition-colors`}
-                onClick={() => {
-                    scrollToSection(item.id);
-                    setIsMobileMenuOpen(false);
-                }}
-                >
-                {item.name}
-                </button>
-            </li>
-            ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+      )}
+    </nav>
   );
 };
 

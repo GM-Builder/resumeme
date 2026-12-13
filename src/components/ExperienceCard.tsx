@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FaCalendarAlt, FaCheckCircle } from 'react-icons/fa';
 
 interface ExperienceCardProps {
@@ -9,61 +8,41 @@ interface ExperienceCardProps {
   achievements: string[];
 }
 
-const ExperienceCard: React.FC<ExperienceCardProps> = ({ title, period, description, achievements }) => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const item = {
-    hidden: { opacity: 0, x: -20 },
-    show: { opacity: 1, x: 0 }
-  };
-
+const ExperienceCard: React.FC<ExperienceCardProps> = ({
+  title,
+  period,
+  description,
+  achievements,
+}) => {
   return (
-    <motion.div 
-      className="glass-panel rounded-xl overflow-hidden"
-      whileHover={{ 
-        boxShadow: "0 0 20px rgba(20, 184, 166, 0.15)",
-        y: -5
-      }}
-      transition={{ duration: 0.3 }}
-    >
-      <div className="p-6 border-b border-neutral-700/30">
-        <h4 className="text-xl font-bold text-white mb-2">{title}</h4>
-        <div className="flex items-center text-neutral-400 mb-4">
-          <FaCalendarAlt className="mr-2 text-teal-400" />
-          <span>{period}</span>
+    <article className="surface-panel overflow-hidden">
+      <div className="p-6 md:p-7 border-b border-[color:var(--border-hairline)]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h3 className="text-xl font-bold text-[color:var(--fg-primary)] tracking-tight">{title}</h3>
+          <div className="inline-flex items-center gap-2 text-xs font-mono numeric-data text-[color:var(--fg-muted)] bg-[color:var(--bg-subtle)] border border-[color:var(--border-hairline)] px-3 py-1 rounded-md self-start sm:self-auto">
+            <FaCalendarAlt className="text-[color:var(--accent-ink)]" aria-hidden="true" />
+            <span>{period}</span>
+          </div>
         </div>
-        <p className="text-neutral-300">{description}</p>
+        <p className="text-[color:var(--fg-secondary)] leading-relaxed max-w-[64ch]">{description}</p>
       </div>
-      <motion.div 
-        className="p-6"
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-      >
-        <h5 className="text-md font-semibold text-white mb-4">Key Achievements:</h5>
-        <motion.ul className="space-y-3">
-          {achievements.map((achievement: string, index: number) => (
-            <motion.li 
-              key={index} 
-              className="flex gap-3 text-neutral-300"
-              variants={item}
-            >
-              <FaCheckCircle className="text-teal-400 mt-1 flex-shrink-0" />
-              <span>{achievement}</span>
-            </motion.li>
+      <div className="p-6 md:p-7">
+        <h4 className="text-xs font-mono uppercase tracking-wider text-[color:var(--fg-muted)] mb-4">
+          Key Achievements
+        </h4>
+        <ul className="space-y-3">
+          {achievements.map((achievement, index) => (
+            <li key={index} className="flex items-start gap-3 text-[color:var(--fg-secondary)] leading-relaxed">
+              <FaCheckCircle
+                className="text-[color:var(--accent-ink)] mt-1 flex-shrink-0 w-4 h-4"
+                aria-hidden="true"
+              />
+              <span className="max-w-[64ch]">{achievement}</span>
+            </li>
           ))}
-        </motion.ul>
-      </motion.div>
-    </motion.div>
+        </ul>
+      </div>
+    </article>
   );
 };
 

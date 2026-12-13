@@ -1,28 +1,22 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 interface WhyMeCardProps {
-  emoji: string;
+  indexLabel: string;
   title: string;
   description: string;
 }
 
-const WhyMeCard: React.FC<WhyMeCardProps> = ({ emoji, title, description }) => {
+const WhyMeCard: React.FC<WhyMeCardProps> = ({ indexLabel, title, description }) => {
   return (
-    <motion.div 
-      className="bg-gradient-to-br from-neutral-800/60 to-neutral-900/60 border border-neutral-700/30 rounded-xl overflow-hidden h-full flex flex-col p-6"
-      whileHover={{ 
-        boxShadow: "0 0 20px rgba(20, 184, 166, 0.15)",
-        borderColor: "rgba(20, 184, 166, 0.3)"
-      }}
-      transition={{ duration: 0.3 }}
-    >
-      <div className="emoji-container mb-4">
-        <span className="text-4xl">{emoji}</span>
-      </div>
-      <h4 className="text-xl font-bold mb-3 text-gradient">{title}</h4>
-      <p className="text-neutral-300">{description}</p>
-    </motion.div>
+    <div className="p-6 md:p-8 flex flex-col gap-3 bg-[color:var(--bg-surface)]">
+      <span className="font-mono text-xs tracking-wider text-[color:var(--accent-ink)] numeric-data">
+        {indexLabel}
+      </span>
+      <h3 className="text-lg font-bold text-[color:var(--fg-primary)] tracking-tight leading-snug">
+        {title}
+      </h3>
+      <p className="text-sm text-[color:var(--fg-secondary)] leading-relaxed">{description}</p>
+    </div>
   );
 };
 

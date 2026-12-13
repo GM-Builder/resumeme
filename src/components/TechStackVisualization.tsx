@@ -1,408 +1,377 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
 import type { IconType } from 'react-icons';
-import { 
-  SiSolidity, SiEthereum, SiWeb3Dotjs, SiEthers, SiReact, 
-  SiNextdotjs, SiTypescript, SiJavascript, SiNodedotjs, SiExpress, 
-  SiMongodb, SiGraphql, SiTailwindcss, SiGit, SiDocker, SiIpfs
+import {
+  SiSolidity,
+  SiEthers,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiNodedotjs,
+  SiMongodb,
+  SiGraphql,
+  SiTailwindcss,
+  SiGit,
+  SiDocker,
+  SiPostgresql,
 } from 'react-icons/si';
-import { FaCode, FaLayerGroup, FaNetworkWired, FaShieldAlt, FaHardHat } from 'react-icons/fa';
+import {
+  FaCode,
+  FaLayerGroup,
+  FaNetworkWired,
+  FaRobot,
+  FaHardHat,
+  FaRoute,
+  FaEnvelopeOpenText,
+  FaTimes,
+  FaCube,
+} from 'react-icons/fa';
 
 interface TechStack {
   id: string;
   name: string;
-  category: 'blockchain' | 'frontend' | 'backend' | 'infrastructure';
+  category: 'ai' | 'frontend' | 'backend' | 'web3';
   icon: IconType;
-  proficiency: number; // 1-5
+  role: string;
   description: string;
-  color: string;
 }
 
-const techStackData: TechStack[] = [
+const TECH_STACK_DATA: TechStack[] = [
   {
-    id: 'solidity',
-    name: 'Solidity',
-    category: 'blockchain',
-    icon: SiSolidity,
-    proficiency: 5,
-    description: 'Smart contract development language for Ethereum and EVM-compatible chains',
-    color: 'text-blue-400'
+    id: 'openrouter',
+    name: 'OpenRouter / 9Router',
+    category: 'ai',
+    icon: FaRoute,
+    role: 'AI Workflows',
+    description:
+      'Multi-model LLM routing, fallback selection, and structured prompt execution for business assessments and reporting.',
   },
   {
-    id: 'ethers',
-    name: 'Ethers.js',
-    category: 'blockchain',
-    icon: SiEthers,
-    proficiency: 4,
-    description: 'Library for interacting with the Ethereum blockchain and its ecosystem',
-    color: 'text-purple-400'
+    id: 'agentic',
+    name: 'Agentic Pipelines',
+    category: 'ai',
+    icon: FaRobot,
+    role: 'Production Core',
+    description:
+      'Custom agentic sales and diagnosis workflows built around Openclaw, lead scoring, and automated proposal drafting.',
   },
   {
-    id: 'web3',
-    name: 'Web3.js',
-    category: 'blockchain',
-    icon: SiWeb3Dotjs,
-    proficiency: 4,
-    description: 'Collection of libraries that allow interaction with Ethereum nodes',
-    color: 'text-orange-400'
-  },
-  {
-    id: 'hardhat',
-    name: 'Hardhat',
-    category: 'blockchain',
-    icon: FaHardHat,
-    proficiency: 5,
-    description: 'Development environment for Ethereum software, including debugging, testing, and deployment',
-    color: 'text-yellow-400'
-  },
-  {
-    id: 'ethereum',
-    name: 'Ethereum',
-    category: 'blockchain',
-    icon: SiEthereum,
-    proficiency: 5,
-    description: 'Blockchain platform with smart contract functionality',
-    color: 'text-teal-400'
-  },
-  {
-    id: 'ipfs',
-    name: 'IPFS',
-    category: 'blockchain',
-    icon: SiIpfs,
-    proficiency: 3,
-    description: 'Distributed system for storing and accessing files, websites, applications, and data',
-    color: 'text-cyan-400'
-  },
-  
-  {
-    id: 'react',
-    name: 'React',
-    category: 'frontend',
-    icon: SiReact,
-    proficiency: 5,
-    description: 'JavaScript library for building user interfaces',
-    color: 'text-blue-400'
+    id: 'resend',
+    name: 'Resend',
+    category: 'ai',
+    icon: FaEnvelopeOpenText,
+    role: 'Automation',
+    description:
+      'Transactional delivery for automated business reports, diagnostic summaries, and scheduled inquiry follow-ups.',
   },
   {
     id: 'nextjs',
     name: 'Next.js',
     category: 'frontend',
     icon: SiNextdotjs,
-    proficiency: 4,
-    description: 'React framework for production that enables server-side rendering and static site generation',
-    color: 'text-neutral-300'
+    role: 'Production Core',
+    description:
+      'Full-stack React framework powering BinaHub, WUUS, bilingual staging funnels, and API routes.',
   },
   {
     id: 'typescript',
     name: 'TypeScript',
     category: 'frontend',
     icon: SiTypescript,
-    proficiency: 4,
-    description: 'Strongly typed programming language that builds on JavaScript',
-    color: 'text-blue-500'
+    role: 'Production Core',
+    description:
+      'End-to-end type safety across UI components, API contracts, database schemas, and automation scripts.',
   },
   {
-    id: 'javascript',
-    name: 'JavaScript',
+    id: 'react',
+    name: 'React',
     category: 'frontend',
-    icon: SiJavascript,
-    proficiency: 5,
-    description: 'High-level programming language for web development',
-    color: 'text-yellow-400'
+    icon: SiReact,
+    role: 'Production Core',
+    description:
+      'Component architecture for consultant portals, interactive diagnostic workflows, and client dashboards.',
   },
   {
     id: 'tailwind',
-    name: 'TailwindCSS',
+    name: 'Tailwind CSS',
     category: 'frontend',
     icon: SiTailwindcss,
-    proficiency: 4,
-    description: 'Utility-first CSS framework for rapid UI development',
-    color: 'text-teal-400'
+    role: 'UI System',
+    description:
+      'Token-driven responsive interfaces engineered for clarity across desktop and mobile viewports.',
   },
-  
   {
     id: 'nodejs',
     name: 'Node.js',
     category: 'backend',
     icon: SiNodedotjs,
-    proficiency: 4,
-    description: 'JavaScript runtime built on Chrome\'s V8 JavaScript engine',
-    color: 'text-green-500'
+    role: 'Production Core',
+    description:
+      'Backend runtime supporting multi-route APIs, cron follow-ups, webhook handlers, and service integrations.',
   },
   {
-    id: 'express',
-    name: 'Express',
+    id: 'supabase',
+    name: 'Supabase / Postgres',
     category: 'backend',
-    icon: SiExpress,
-    proficiency: 4,
-    description: 'Web application framework for Node.js',
-    color: 'text-neutral-400'
+    icon: SiPostgresql,
+    role: 'Production Core',
+    description:
+      'Relational data modeling, schema migrations, row-level access control, and inquiry pipeline persistence.',
   },
   {
     id: 'mongodb',
     name: 'MongoDB',
     category: 'backend',
     icon: SiMongodb,
-    proficiency: 3,
-    description: 'NoSQL database program that uses JSON-like documents',
-    color: 'text-green-500'
+    role: 'Data Layer',
+    description:
+      'Document database modeling and Atlas deployments for earlier full-stack applications.',
   },
   {
     id: 'graphql',
     name: 'GraphQL',
     category: 'backend',
     icon: SiGraphql,
-    proficiency: 3,
-    description: 'Query language for APIs and a runtime for executing those queries',
-    color: 'text-pink-500'
+    role: 'Indexing',
+    description:
+      'Typed API querying and subgraph indexing pipelines for structured on-chain and off-chain reads.',
   },
-  
   {
-    id: 'git',
-    name: 'Git',
-    category: 'infrastructure',
-    icon: SiGit,
-    proficiency: 4,
-    description: 'Distributed version control system',
-    color: 'text-orange-500'
+    id: 'solidity',
+    name: 'Solidity',
+    category: 'web3',
+    icon: SiSolidity,
+    role: 'Web3 Foundation',
+    description:
+      'Smart contract development for EVM chains including ERC-20/ERC-721 mechanics and token tooling.',
+  },
+  {
+    id: 'ethers',
+    name: 'Ethers.js',
+    category: 'web3',
+    icon: SiEthers,
+    role: 'Web3 Foundation',
+    description:
+      'Wallet connection, contract ABI interactions, and multi-chain transaction flows.',
+  },
+  {
+    id: 'hardhat',
+    name: 'Hardhat',
+    category: 'web3',
+    icon: FaHardHat,
+    role: 'Web3 Foundation',
+    description:
+      'Local EVM testing, contract verification, and deployment scripting.',
   },
   {
     id: 'docker',
     name: 'Docker',
-    category: 'infrastructure',
+    category: 'web3',
     icon: SiDocker,
-    proficiency: 3,
-    description: 'Platform for developing, shipping, and running applications in containers',
-    color: 'text-blue-500'
+    role: 'Infrastructure',
+    description:
+      'Containerized workloads, VPS deployments, and reproducible production environments.',
+  },
+  {
+    id: 'git',
+    name: 'Git & CI',
+    category: 'web3',
+    icon: SiGit,
+    role: 'Release Quality',
+    description:
+      'Branch workflows, CI quality gates, and semantic-versioned changelogs before production promotion.',
   },
 ];
 
+const CATEGORIES: Array<{
+  id: 'all' | TechStack['category'];
+  label: string;
+  icon: React.ReactNode;
+}> = [
+  { id: 'all', label: 'All Stack', icon: <FaCode aria-hidden="true" /> },
+  { id: 'ai', label: 'AI & Automation', icon: <FaRobot aria-hidden="true" /> },
+  { id: 'frontend', label: 'Frontend', icon: <FaLayerGroup aria-hidden="true" /> },
+  { id: 'backend', label: 'Backend & Data', icon: <FaNetworkWired aria-hidden="true" /> },
+  { id: 'web3', label: 'Web3 & Infra', icon: <FaCube aria-hidden="true" /> },
+];
+
+const CATEGORY_LABELS: Record<TechStack['category'], string> = {
+  ai: 'AI & Automation',
+  frontend: 'Frontend & UI',
+  backend: 'Backend & Data',
+  web3: 'Web3 & Infrastructure',
+};
+
 const TechStackVisualization: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeCategory, setActiveCategory] = useState<'all' | TechStack['category']>('all');
   const [selectedTech, setSelectedTech] = useState<TechStack | null>(null);
+  const lastFocusedTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  const filteredTechStack = activeCategory === 'all' 
-    ? techStackData 
-    : techStackData.filter(tech => tech.category === activeCategory);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.4, type: "spring" }
-    }
-  };
-
-  const categoryColors = {
-    blockchain: 'from-teal-500/10 to-blue-500/10 border-teal-500/30',
-    frontend: 'from-blue-500/10 to-indigo-500/10 border-blue-500/30',
-    backend: 'from-green-500/10 to-emerald-500/10 border-green-500/30',
-    infrastructure: 'from-orange-500/10 to-amber-500/10 border-orange-500/30'
-  };
-
-  const categoryIcons = {
-    blockchain: <SiEthereum className="mr-2" />,
-    frontend: <FaLayerGroup className="mr-2" />,
-    backend: <FaNetworkWired className="mr-2" />,
-    infrastructure: <FaShieldAlt className="mr-2" />
-  };
-
-  const getProficiencyText = (level: number) => {
-    switch(level) {
-      case 1: return 'Basic';
-      case 2: return 'Intermediate';
-      case 3: return 'Advanced';
-      case 4: return 'Expert';
-      case 5: return 'Master';
-      default: return 'Unknown';
-    }
-  };
+  const filteredTechStack =
+    activeCategory === 'all'
+      ? TECH_STACK_DATA
+      : TECH_STACK_DATA.filter((tech) => tech.category === activeCategory);
 
   useEffect(() => {
-    if (selectedTech && !filteredTechStack.find(tech => tech.id === selectedTech.id)) {
+    if (
+      selectedTech &&
+      activeCategory !== 'all' &&
+      selectedTech.category !== activeCategory
+    ) {
       setSelectedTech(null);
     }
-  }, [activeCategory, filteredTechStack, selectedTech]);
+  }, [activeCategory, selectedTech]);
+
+  useEffect(() => {
+    if (!selectedTech) return;
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedTech(null);
+        lastFocusedTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedTech]);
+
+  const closeDialog = () => {
+    setSelectedTech(null);
+    lastFocusedTriggerRef.current?.focus();
+  };
 
   return (
-    <motion.section 
-      id="tech-stack" 
-      className="section py-16"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={containerVariants}
-    >
+    <section id="tech-stack" className="section">
       <div className="container mx-auto px-6 lg:px-12">
-        <motion.div className="section-header text-center mb-12" variants={itemVariants}>
-          <div className="section-icon flex justify-center rotate-on-hover">
-            <FaCode />
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+          <div>
+            <div className="section-header !mb-2">
+              <div className="section-icon" aria-hidden="true">
+                <FaCode />
+              </div>
+              <h2 className="section-title">Tech Stack</h2>
+            </div>
+            <p className="text-[color:var(--fg-secondary)] max-w-[60ch] leading-relaxed">
+              Core stack across full-stack web products, AI workflows, automation, and earlier Web3 foundations. Select any item to inspect its role.
+            </p>
           </div>
-          <h3 className="section-title">Tech Stack</h3>
-          <p className="text-neutral-400 max-w-2xl mx-auto mt-4">
-            Explore the technologies I work with to build decentralized applications and Web3 solutions.
-          </p>
-        </motion.div>
+          <span className="font-mono text-xs numeric-data text-[color:var(--fg-muted)]">
+            {filteredTechStack.length} technologies
+          </span>
+        </div>
 
-        <motion.div className="flex flex-wrap justify-center gap-4 mb-12" variants={itemVariants}>
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center ${
-              activeCategory === 'all' 
-                ? 'bg-teal-400/20 text-teal-400 border border-teal-400/30' 
-                : 'bg-neutral-800/50 text-neutral-400 hover:bg-neutral-700/50'
-            }`}
-          >
-            All Technologies
-          </button>
-          <button
-            onClick={() => setActiveCategory('blockchain')}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center ${
-              activeCategory === 'blockchain' 
-                ? 'bg-teal-400/20 text-teal-400 border border-teal-400/30' 
-                : 'bg-neutral-800/50 text-neutral-400 hover:bg-neutral-700/50'
-            }`}
-          >
-            {categoryIcons.blockchain} Blockchain
-          </button>
-          <button
-            onClick={() => setActiveCategory('frontend')}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center ${
-              activeCategory === 'frontend' 
-                ? 'bg-blue-400/20 text-blue-400 border border-blue-400/30' 
-                : 'bg-neutral-800/50 text-neutral-400 hover:bg-neutral-700/50'
-            }`}
-          >
-            {categoryIcons.frontend} Frontend
-          </button>
-          <button
-            onClick={() => setActiveCategory('backend')}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center ${
-              activeCategory === 'backend' 
-                ? 'bg-green-400/20 text-green-400 border border-green-400/30' 
-                : 'bg-neutral-800/50 text-neutral-400 hover:bg-neutral-700/50'
-            }`}
-          >
-            {categoryIcons.backend} Backend
-          </button>
-          <button
-            onClick={() => setActiveCategory('infrastructure')}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center ${
-              activeCategory === 'infrastructure' 
-                ? 'bg-orange-400/20 text-orange-400 border border-orange-400/30' 
-                : 'bg-neutral-800/50 text-neutral-400 hover:bg-neutral-700/50'
-            }`}
-          >
-            {categoryIcons.infrastructure} Infrastructure
-          </button>
-        </motion.div>
-
-        <motion.div 
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6"
-          variants={containerVariants}
-        >
-          {filteredTechStack.map((tech) => (
-            <motion.div
-                key={tech.id}
-                className={`glass-panel p-4 rounded-xl flex flex-col items-center text-center cursor-pointer hover-glow bg-gradient-to-br ${categoryColors[tech.category]}`}
-                variants={itemVariants}
-                initial="hidden" 
-                animate="visible"
-                whileHover={{ y: -5, scale: 1.02 }}
-                onClick={() => setSelectedTech(tech)}
-                layout 
+        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter tech stack by category">
+          {CATEGORIES.map((category) => {
+            const isSelected = activeCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setActiveCategory(category.id)}
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-2 border transition-colors ${
+                  isSelected
+                    ? 'bg-[color:var(--accent)] text-[color:var(--accent-fg)] border-transparent font-semibold'
+                    : 'bg-[color:var(--bg-surface)] text-[color:var(--fg-secondary)] border-[color:var(--border-hairline)] hover:border-[color:var(--border-strong)] hover:text-[color:var(--fg-primary)]'
+                }`}
               >
-                <div className={`text-4xl mb-3 ${tech.color}`}>
-                  {React.createElement(tech.icon)}
-                </div>
-                <h4 className="font-bold text-white">{tech.name}</h4>
-                <div className="mt-2 flex">
-                  {[...Array(5)].map((_, i) => (
-                    <div 
-                      key={i} 
-                      className={`w-2 h-2 rounded-full mx-0.5 ${
-                        i < tech.proficiency ? tech.color : 'bg-neutral-700'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </motion.div>
-          ))}
-        </motion.div>
+                {category.icon}
+                <span>{category.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-        {selectedTech && (
-          <motion.div 
-            className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedTech(null)}
-          >
-            <motion.div 
-              className="glass-panel p-6 md:p-8 rounded-xl max-w-md w-full bg-gradient-to-br from-neutral-900/90 to-neutral-800/90"
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start mb-6">
-                <div className={`text-5xl mr-4 ${selectedTech.color}`}>
-                  {React.createElement(selectedTech.icon)}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+          {filteredTechStack.map((tech) => {
+            const Icon = tech.icon;
+            return (
+              <button
+                key={tech.id}
+                type="button"
+                onClick={(e) => {
+                  lastFocusedTriggerRef.current = e.currentTarget;
+                  setSelectedTech(tech);
+                }}
+                className="surface-panel min-h-[110px] p-4 text-left flex flex-col justify-between gap-3 cursor-pointer hover:bg-[color:var(--bg-subtle)]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Icon className="w-6 h-6 text-[color:var(--accent-ink)] flex-shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-xs text-[color:var(--fg-muted)] truncate">
+                    {tech.role}
+                  </span>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-bold text-white mb-1">{selectedTech.name}</h4>
-                  <div className="text-sm text-teal-400 bg-teal-400/10 inline-block px-2 py-1 rounded-full">
-                    {selectedTech.category.charAt(0).toUpperCase() + selectedTech.category.slice(1)}
+                  <div className="font-semibold text-sm text-[color:var(--fg-primary)] leading-snug">
+                    {tech.name}
+                  </div>
+                  <div className="text-xs text-[color:var(--fg-muted)] mt-0.5">
+                    {CATEGORY_LABELS[tech.category]}
                   </div>
                 </div>
-              </div>
-              
-              <div className="mb-6">
-                <h5 className="text-sm text-neutral-400 mb-2">PROFICIENCY</h5>
-                <div className="flex items-center mb-1">
-                  {[...Array(5)].map((_, i) => (
-                    <div 
-                      key={i} 
-                      className={`w-8 h-2 rounded-full mr-1 ${
-                        i < selectedTech.proficiency 
-                          ? i === 4 ? 'bg-gradient-to-r from-teal-400 to-blue-400' : 'bg-teal-400' 
-                          : 'bg-neutral-700'
-                      }`}
-                    />
-                  ))}
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedTech && (
+          <div className="fixed inset-0 flex items-center justify-center p-4 z-50">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label="Close technology details backdrop"
+              onClick={closeDialog}
+              className="fixed inset-0 w-full h-full bg-black/70 border-0 cursor-default"
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="tech-dialog-title"
+              className="relative z-10 surface-panel p-6 md:p-7 max-w-md w-full shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-lg bg-[color:var(--bg-subtle)] border border-[color:var(--border-hairline)] flex items-center justify-center text-[color:var(--accent-ink)]">
+                    {React.createElement(selectedTech.icon, { className: 'w-6 h-6', 'aria-hidden': true })}
+                  </div>
+                  <div>
+                    <h3 id="tech-dialog-title" className="text-xl font-bold text-[color:var(--fg-primary)] tracking-tight">
+                      {selectedTech.name}
+                    </h3>
+                    <span className="inline-block font-mono text-xs text-[color:var(--accent-ink)] mt-0.5">
+                      {CATEGORY_LABELS[selectedTech.category]} · {selectedTech.role}
+                    </span>
+                  </div>
                 </div>
-                <div className="text-white font-medium">
-                  {getProficiencyText(selectedTech.proficiency)}
-                </div>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closeDialog}
+                  aria-label="Close technology details"
+                  className="min-w-[44px] min-h-[44px] -mt-1 -mr-1 inline-flex items-center justify-center rounded-lg bg-[color:var(--bg-subtle)] border border-[color:var(--border-hairline)] text-[color:var(--fg-secondary)] hover:text-[color:var(--fg-primary)] transition-colors"
+                >
+                  <FaTimes className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-              
+
               <div className="mb-6">
-                <h5 className="text-sm text-neutral-400 mb-2">DESCRIPTION</h5>
-                <p className="text-neutral-300">{selectedTech.description}</p>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[color:var(--fg-muted)] mb-2">
+                  Usage in Production
+                </h4>
+                <p className="text-sm text-[color:var(--fg-secondary)] leading-relaxed">
+                  {selectedTech.description}
+                </p>
               </div>
-              
-              <button 
-                className="w-full py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition-colors"
-                onClick={() => setSelectedTech(null)}
-              >
+
+              <button type="button" className="btn-secondary w-full" onClick={closeDialog}>
                 Close
               </button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 };
 
