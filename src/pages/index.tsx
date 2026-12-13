@@ -20,7 +20,9 @@ const TeardownScene = dynamic(() => import('../components/TeardownScene'), {
   ),
 });
 */
+/* REMOVED proof v6: coded hero dashboard replaced by generated hero image.
 import HeroDashboard from '../components/HeroDashboard';
+*/
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -1074,54 +1076,13 @@ const Home: React.FC = () => {
 
       <main id="home">
         {/* ---------- hero (v16) ---------- */}
-        <section className="hero hero-dark hero-v16">
-          <svg className="hero-arc" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="limbSky" x1="0.55" y1="0" x2="1" y2="0.55">
-                <stop offset="0%" stopColor="#3a2c26" stopOpacity="0" />
-                <stop offset="55%" stopColor="#6b4a38" stopOpacity="0.38" />
-                <stop offset="100%" stopColor="#a87a5c" stopOpacity="0.55" />
-              </linearGradient>
-              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#f6c391" stopOpacity="0" />
-                <stop offset="34%" stopColor="#f6c391" stopOpacity="0.25" />
-                <stop offset="52%" stopColor="#ffd9ae" stopOpacity="0.95" />
-                <stop offset="68%" stopColor="#f2b879" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#f2b879" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="surfaceGrad" x1="0" y1="0" x2="0.35" y2="1">
-                <stop offset="0%" stopColor="#141d33" />
-                <stop offset="38%" stopColor="#0d1425" />
-                <stop offset="100%" stopColor="#05080f" />
-              </linearGradient>
-              <radialGradient id="vignette" cx="0.42" cy="0.42" r="0.95">
-                <stop offset="55%" stopColor="#000000" stopOpacity="0" />
-                <stop offset="100%" stopColor="#000000" stopOpacity="0.42" />
-              </radialGradient>
-              <filter id="blurRim" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3.2" />
-              </filter>
-              <filter id="blurHalo" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="26" />
-              </filter>
-              <filter id="blurWide" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="52" />
-              </filter>
-            </defs>
-            {/* warm atmosphere above the planet limb, top right */}
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238 L1470 -40 Z" fill="url(#limbSky)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#e8a06c" strokeWidth="110" opacity="0.24" filter="url(#blurWide)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#f2b98a" strokeWidth="30" opacity="0.42" filter="url(#blurHalo)" />
-            <path d="M960 -40 C 1170 28, 1340 112, 1470 238" fill="none" stroke="#ffdcae" strokeWidth="3.2" opacity="0.95" filter="url(#blurRim)" />
-            {/* soft light pool where the glass panel floats */}
-            <ellipse cx="1060" cy="430" rx="330" ry="210" fill="#f2b98a" opacity="0.07" filter="url(#blurWide)" />
-            {/* dark curved surface along the bottom */}
-            <ellipse cx="800" cy="692" rx="480" ry="92" fill="#e8a06c" opacity="0.1" filter="url(#blurWide)" />
-            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518 L1470 930 L-30 930 Z" fill="url(#surfaceGrad)" />
-            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518" fill="none" stroke="url(#rimGrad)" strokeWidth="24" opacity="0.4" filter="url(#blurHalo)" />
-            <path d="M-30 732 C 280 688, 540 684, 810 650 C 1070 618, 1280 578, 1470 518" fill="none" stroke="url(#rimGrad)" strokeWidth="2.6" opacity="0.95" filter="url(#blurRim)" />
-            <rect x="0" y="0" width="1440" height="900" fill="url(#vignette)" />
-          </svg>
+        <section className="hero hero-dark hero-v16 hero-user-img">
+          {/* Proof v8: user's own generated image as the full hero.
+              Coded dashboard object and coded arc removed; hero text and
+              one-viewport layout unchanged on top of the image. */}
+          <img src="/art/hero-user.jpg" alt="" className="hero-bg-img" loading="eager" aria-hidden="true" />
+          <div className="hero-bg-overlay" aria-hidden="true" />
+          {/* REMOVED proof v8: coded arc svg removed, user image carries its own arc. */}
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <Reveal>
@@ -1187,11 +1148,10 @@ const Home: React.FC = () => {
               </Reveal>
             </div>
 
-            <Reveal delay={0.2} className="hero-panel-wrap">
-              <Parallax speed={0.32}>
-                <HeroDashboard />
-              </Parallax>
-            </Reveal>
+            {/* Proof v8: coded dashboard object removed, the dashboard is
+                part of the full hero image. Spacer keeps the grid and the
+                text position exactly as before. */}
+            <div className="hero-img-spacer" aria-hidden="true" />
           </div>
         </section>
 
@@ -1215,12 +1175,45 @@ const Home: React.FC = () => {
           <div className="wrap">
             <SectionHead
               no="02"
-              label="Skills"
+              label="What I Build"
               title="Skills behind the products"
               caption="Nine areas, one workflow: agents write the code, I own the architecture and the verification."
             />
             <Reveal>
-              <SkillsInteractive />
+              <div className="build-bento">
+                <article className="build-card build-wide">
+                  <img src="/skills/ai-product.jpg" alt="" />
+                  <div className="build-text">
+                    <h3>AI Product Building</h3>
+                    <p>Model routing and agentic workflows wired into real products.</p>
+                    <span>OpenRouter routing · Agentic architecture · AI assessment</span>
+                  </div>
+                </article>
+                <article className="build-card build-narrow">
+                  <img src="/skills/mvp-web.jpg" alt="" />
+                  <div className="build-text">
+                    <h3>MVP &amp; Web App</h3>
+                    <p>Interfaces that stay fast and readable under real content.</p>
+                    <span>React · Next.js · TypeScript · Tailwind CSS</span>
+                  </div>
+                </article>
+                <article className="build-card build-narrow">
+                  <img src="/skills/automation.jpg" alt="" />
+                  <div className="build-text">
+                    <h3>Otomasi Workflow</h3>
+                    <p>Pipelines that remove manual work from operations.</p>
+                    <span>Email pipelines · Reporting · Cron follow-up</span>
+                  </div>
+                </article>
+                <article className="build-card build-wide">
+                  <img src="/skills/api-integration.jpg" alt="" />
+                  <div className="build-text">
+                    <h3>API &amp; Integrasi</h3>
+                    <p>APIs with auth, contracts, and room to grow.</p>
+                    <span>Node.js · RESTful APIs · Webhook HMAC · Web3 integration</span>
+                  </div>
+                </article>
+              </div>
             </Reveal>
           </div>
         </section>
