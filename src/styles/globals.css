@@ -3198,8 +3198,14 @@ body{background:#070b13;color:#f5efe2}
   }
 }
 
-/* v17b: hero image lowered so the glass dashboard clears the navbar. */
-.hero-bg-img { transform: translateY(56px) scale(1.05); }
+/* v17c: hero image lowered so the glass dashboard clears the navbar,
+   scaled enough that it still covers the whole hero with no empty edge.
+   Scale overflow per side (6% of hero height) exceeds the downward shift. */
+.hero-bg-img {
+  object-fit: cover;
+  transform: translateY(40px) scale(1.12);
+  transform-origin: center;
+}
 @media (max-width: 980px) {
-  .hero-bg-img { transform: translateY(36px) scale(1.06); }
+  .hero-bg-img { transform: translateY(32px) scale(1.12); }
 }
